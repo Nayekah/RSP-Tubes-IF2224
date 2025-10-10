@@ -1,0 +1,7 @@
+[project]
+name = "rsp-tubes-if2224"
+version = "0.1.0"
+description = "PASCAL-C Compiler Project for IF2224 Formal Language and Automata Theory Course 2024/2025"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
