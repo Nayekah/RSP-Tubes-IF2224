@@ -1,0 +1,48 @@
+[style]
+# Base style
+based_on_style = pep8
+
+# Line length
+column_limit = 80
+
+# Indentation
+indent_width = 4
+continuation_indent_width = 4
+indent_dictionary_value = true
+
+# Blank lines
+blank_line_before_nested_class_or_def = true
+blank_lines_between_top_level_imports_and_variables = 2
+
+# Spacing
+spaces_before_comment = 2
+space_between_ending_comma_and_closing_bracket = false
+spaces_around_power_operator = true
+spaces_around_default_or_named_assign = false
+
+# Line breaks
+split_before_logical_operator = true
+split_before_arithmetic_operator = false
+split_before_bitwise_operator = true
+split_before_named_assigns = true
+split_complex_comprehension = true
+
+# Alignment
+align_closing_bracket_with_visual_indent = true
+allow_multiline_lambdas = false
+allow_multiline_dictionary_keys = false
+
+# Penalties (lower = preferred)
+split_penalty_after_opening_bracket = 300
+split_penalty_for_added_line_split = 30
+split_penalty_import_names = 0
+split_penalty_comprehension = 80
+
+# String formatting
+dedent_closing_brackets = false
+coalesce_brackets = true
+join_multiple_lines = true
+
+# Other
+use_tabs = false
+disable_ending_comma_heuristic = false
