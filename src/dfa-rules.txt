@@ -1,0 +1,344 @@
+# ============================================================
+# DFA RULES (Pascal-S)
+# ============================================================
+
+Start_state = State_0
+Dead_state = State_TRAP
+Final_state = State_ID, State_NUM, State_REAL, State_EXP, State_CHAR, State_SEMI, State_COMMA, State_COLON, State_DOT, State_LPAREN, State_RPAREN, State_LBRACK, State_RBRACK, State_PLUS, State_MINUS, State_STAR, State_SLASH, State_EQ, State_NEQ, State_LT, State_LE, State_GT, State_GE, State_ASSIGN, State_RANGE, State_STR_QUOTE
+
+# ------------------------------------------------------------
+# TOKEN TYPE MAPPINGS
+# ------------------------------------------------------------
+TokenType_State_ID         = IDENTIFIER
+
+TokenType_State_NUM        = NUMBER
+TokenType_State_REAL       = NUMBER
+TokenType_State_EXP        = NUMBER
+
+TokenType_State_CHAR       = CHAR_LITERAL
+TokenType_State_STR_QUOTE  = STRING_LITERAL
+
+TokenType_State_SEMI       = SEMICOLON
+TokenType_State_COMMA      = COMMA
+TokenType_State_COLON      = COLON
+TokenType_State_DOT        = DOT
+TokenType_State_LPAREN     = LPARENTHESIS
+TokenType_State_RPAREN     = RPARENTHESIS
+TokenType_State_LBRACK     = LBRACKET
+TokenType_State_RBRACK     = RBRACKET
+
+TokenType_State_PLUS       = ARITHMETIC_OPERATOR
+TokenType_State_MINUS      = ARITHMETIC_OPERATOR
+TokenType_State_STAR       = ARITHMETIC_OPERATOR
+TokenType_State_SLASH      = ARITHMETIC_OPERATOR
+
+TokenType_State_EQ         = RELATIONAL_OPERATOR
+TokenType_State_NEQ        = RELATIONAL_OPERATOR
+TokenType_State_LT         = RELATIONAL_OPERATOR
+TokenType_State_LE         = RELATIONAL_OPERATOR
+TokenType_State_GT         = RELATIONAL_OPERATOR
+TokenType_State_GE         = RELATIONAL_OPERATOR
+
+TokenType_State_ASSIGN     = ASSIGN_OPERATOR
+TokenType_State_RANGE      = RANGE_OPERATOR
+
+# ------------------------------------------------------------
+# KEYWORDS
+# ------------------------------------------------------------
+Keyword_program    = KEYWORD
+Keyword_var        = KEYWORD
+Keyword_begin      = KEYWORD
+Keyword_end        = KEYWORD
+Keyword_if         = KEYWORD
+Keyword_then       = KEYWORD
+Keyword_else       = KEYWORD
+Keyword_while      = KEYWORD
+Keyword_do         = KEYWORD
+Keyword_for        = KEYWORD
+Keyword_to         = KEYWORD
+Keyword_downto     = KEYWORD
+Keyword_integer    = KEYWORD
+Keyword_real       = KEYWORD
+Keyword_boolean    = KEYWORD
+Keyword_char       = KEYWORD
+Keyword_array      = KEYWORD
+Keyword_of         = KEYWORD
+Keyword_procedure  = KEYWORD
+Keyword_function   = KEYWORD
+Keyword_const      = KEYWORD
+Keyword_type       = KEYWORD
+Keyword_true       = KEYWORD
+Keyword_false      = KEYWORD
+
+# Word operators
+Keyword_div        = ARITHMETIC_OPERATOR
+Keyword_mod        = ARITHMETIC_OPERATOR
+Keyword_and        = LOGICAL_OPERATOR
+Keyword_or         = LOGICAL_OPERATOR
+Keyword_not        = LOGICAL_OPERATOR
+
+# ------------------------------------------------------------
+# IDENTIFIERS letter (letter|digit|_ )*
+# ------------------------------------------------------------
+
+# start with alpha (naming rule)
+State_0 a State_ID
+State_0 b State_ID
+State_0 c State_ID
+State_0 d State_ID
+State_0 e State_ID
+State_0 f State_ID
+State_0 g State_ID
+State_0 h State_ID
+State_0 i State_ID
+State_0 j State_ID
+State_0 k State_ID
+State_0 l State_ID
+State_0 m State_ID
+State_0 n State_ID
+State_0 o State_ID
+State_0 p State_ID
+State_0 q State_ID
+State_0 r State_ID
+State_0 s State_ID
+State_0 t State_ID
+State_0 u State_ID
+State_0 v State_ID
+State_0 w State_ID
+State_0 x State_ID
+State_0 y State_ID
+State_0 z State_ID
+State_0 A State_ID
+State_0 B State_ID
+State_0 C State_ID
+State_0 D State_ID
+State_0 E State_ID
+State_0 F State_ID
+State_0 G State_ID
+State_0 H State_ID
+State_0 I State_ID
+State_0 J State_ID
+State_0 K State_ID
+State_0 L State_ID
+State_0 M State_ID
+State_0 N State_ID
+State_0 O State_ID
+State_0 P State_ID
+State_0 Q State_ID
+State_0 R State_ID
+State_0 S State_ID
+State_0 T State_ID
+State_0 U State_ID
+State_0 V State_ID
+State_0 W State_ID
+State_0 X State_ID
+State_0 Y State_ID
+State_0 Z State_ID
+
+# continue with alphanumeric + underscore
+State_ID a State_ID
+State_ID b State_ID
+State_ID c State_ID
+State_ID d State_ID
+State_ID e State_ID
+State_ID f State_ID
+State_ID g State_ID
+State_ID h State_ID
+State_ID i State_ID
+State_ID j State_ID
+State_ID k State_ID
+State_ID l State_ID
+State_ID m State_ID
+State_ID n State_ID
+State_ID o State_ID
+State_ID p State_ID
+State_ID q State_ID
+State_ID r State_ID
+State_ID s State_ID
+State_ID t State_ID
+State_ID u State_ID
+State_ID v State_ID
+State_ID w State_ID
+State_ID x State_ID
+State_ID y State_ID
+State_ID z State_ID
+State_ID A State_ID
+State_ID B State_ID
+State_ID C State_ID
+State_ID D State_ID
+State_ID E State_ID
+State_ID F State_ID
+State_ID G State_ID
+State_ID H State_ID
+State_ID I State_ID
+State_ID J State_ID
+State_ID K State_ID
+State_ID L State_ID
+State_ID M State_ID
+State_ID N State_ID
+State_ID O State_ID
+State_ID P State_ID
+State_ID Q State_ID
+State_ID R State_ID
+State_ID S State_ID
+State_ID T State_ID
+State_ID U State_ID
+State_ID V State_ID
+State_ID W State_ID
+State_ID X State_ID
+State_ID Y State_ID
+State_ID Z State_ID
+State_ID 0 State_ID
+State_ID 1 State_ID
+State_ID 2 State_ID
+State_ID 3 State_ID
+State_ID 4 State_ID
+State_ID 5 State_ID
+State_ID 6 State_ID
+State_ID 7 State_ID
+State_ID 8 State_ID
+State_ID 9 State_ID
+State_ID _ State_ID
+
+# ------------------------------------------------------------
+# NUMBERS
+# ------------------------------------------------------------
+
+# integer start
+State_0 0 State_NUM
+State_0 1 State_NUM
+State_0 2 State_NUM
+State_0 3 State_NUM
+State_0 4 State_NUM
+State_0 5 State_NUM
+State_0 6 State_NUM
+State_0 7 State_NUM
+State_0 8 State_NUM
+State_0 9 State_NUM
+
+# integer continuation + dot to real
+State_NUM 0 State_NUM
+State_NUM 1 State_NUM
+State_NUM 2 State_NUM
+State_NUM 3 State_NUM
+State_NUM 4 State_NUM
+State_NUM 5 State_NUM
+State_NUM 6 State_NUM
+State_NUM 7 State_NUM
+State_NUM 8 State_NUM
+State_NUM 9 State_NUM
+State_NUM . State_REAL_DOT
+
+# fraction part
+State_REAL_DOT 0 State_REAL
+State_REAL_DOT 1 State_REAL
+State_REAL_DOT 2 State_REAL
+State_REAL_DOT 3 State_REAL
+State_REAL_DOT 4 State_REAL
+State_REAL_DOT 5 State_REAL
+State_REAL_DOT 6 State_REAL
+State_REAL_DOT 7 State_REAL
+State_REAL_DOT 8 State_REAL
+State_REAL_DOT 9 State_REAL
+
+# real continuation
+State_REAL 0 State_REAL
+State_REAL 1 State_REAL
+State_REAL 2 State_REAL
+State_REAL 3 State_REAL
+State_REAL 4 State_REAL
+State_REAL 5 State_REAL
+State_REAL 6 State_REAL
+State_REAL 7 State_REAL
+State_REAL 8 State_REAL
+State_REAL 9 State_REAL
+
+# exponent from int or real: e/E [+|-]? digits+
+State_NUM  e State_EXP_START
+State_NUM  E State_EXP_START
+State_REAL e State_EXP_START
+State_REAL E State_EXP_START
+
+State_EXP_START + State_EXP_SIGN
+State_EXP_START - State_EXP_SIGN
+State_EXP_START 0 State_EXP
+State_EXP_START 1 State_EXP
+State_EXP_START 2 State_EXP
+State_EXP_START 3 State_EXP
+State_EXP_START 4 State_EXP
+State_EXP_START 5 State_EXP
+State_EXP_START 6 State_EXP
+State_EXP_START 7 State_EXP
+State_EXP_START 8 State_EXP
+State_EXP_START 9 State_EXP
+
+State_EXP_SIGN 0 State_EXP
+State_EXP_SIGN 1 State_EXP
+State_EXP_SIGN 2 State_EXP
+State_EXP_SIGN 3 State_EXP
+State_EXP_SIGN 4 State_EXP
+State_EXP_SIGN 5 State_EXP
+State_EXP_SIGN 6 State_EXP
+State_EXP_SIGN 7 State_EXP
+State_EXP_SIGN 8 State_EXP
+State_EXP_SIGN 9 State_EXP
+
+State_EXP 0 State_EXP
+State_EXP 1 State_EXP
+State_EXP 2 State_EXP
+State_EXP 3 State_EXP
+State_EXP 4 State_EXP
+State_EXP 5 State_EXP
+State_EXP 6 State_EXP
+State_EXP 7 State_EXP
+State_EXP 8 State_EXP
+State_EXP 9 State_EXP
+
+# ------------------------------------------------------------
+# STRING & CHAR LITERALS
+# ------------------------------------------------------------
+# ' -> STR_START
+#   next '        => CHAR (empty char) [final]
+#   next non-'    => STR_LEN1 (length = 1)
+State_0 ' State_STR_START
+State_STR_START ' State_CHAR
+State_STR_START <ANY> State_STR_LEN1
+
+# after 1 char:
+#   next '        => CHAR [final]
+#   next non-'    => STR_IN (string length >= 2)
+State_STR_LEN1 ' State_CHAR
+State_STR_LEN1 <ANY> State_STR_IN
+
+# in-string body:
+State_STR_IN <ANY> State_STR_IN
+State_STR_IN ' State_STR_QUOTE
+
+# quote state: '' -> continue string
+State_STR_QUOTE ' State_STR_IN
+
+# ------------------------------------------------------------
+# PUNCTUATORS & OPERATORS
+# ------------------------------------------------------------
+State_0 ; State_SEMI
+State_0 , State_COMMA
+State_0 ( State_LPAREN
+State_0 ) State_RPAREN
+State_0 [ State_LBRACK
+State_0 ] State_RBRACK
+State_0 + State_PLUS
+State_0 - State_MINUS
+State_0 * State_STAR
+State_0 / State_SLASH
+State_0 = State_EQ
+State_0 < State_LT
+State_0 > State_GT
+State_0 : State_COLON
+State_0 . State_DOT
+
+# Combined operators
+State_LT > State_NEQ        # <>
+State_LT = State_LE         # <=
+State_GT = State_GE         # >=
+State_COLON = State_ASSIGN  # :=
+State_DOT . State_RANGE     # ..
