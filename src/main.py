@@ -2,43 +2,58 @@ import sys
 import os
 from src.lexer import Lexer
 
-if len(sys.argv) < 2:
+if len(sys.argv) != 3 or not sys.argv[1].startswith('--'):
     print("Usage:")
     print("  uv run -m src.main --<milestone> <filename.pas>")
-    print("\nExamples:")
+    print("\nExample:")
     print("  uv run -m src.main --milestone-1 1.pas")
     sys.exit(1)
 
-milestone_folder = None
-input_file = None
+milestone = sys.argv[1][2:]
+filename = sys.argv[2]
 
-if sys.argv[1].startswith('--'):
-    if len(sys.argv) < 3:
-        print("Error: Missing filename after milestone flag")
-        sys.exit(1)
-    milestone_folder = sys.argv[1][2:]
-    filename = sys.argv[2]
-    input_file = os.path.join('test', milestone_folder, filename)
-else:  # no milestone flag
-    input_file = sys.argv[1]
-
-# check .pas extension
-if not input_file.lower().endswith('.pas'):
-    print(f"Error: Input file must have .pas extension")
+# exttension check
+if not filename.lower().endswith(".pas"):
+    print(f"Error: Wrong extension for file '{filename}'. Expected .pas")
     sys.exit(1)
 
-# load DFA rules
-dfa_rules_file = os.path.join(os.path.dirname(__file__), 'dfa-rules.txt')
+base_dir = os.path.join('test', milestone, 'input')
 
+# base directory
+if not os.path.exists(base_dir):
+    print(f"Error: Base directory not found: '{base_dir}'")
+    sys.exit(1)
+if not os.path.isdir(base_dir):
+    print(f"Error: Base path is not a directory: '{base_dir}'")
+    sys.exit(1)
+
+input_file = os.path.join(base_dir, filename)
+
+# file validation
+if not os.path.exists(input_file):
+    print(f"Error: File not found: '{input_file}'")
+    sys.exit(1)
+if not os.path.isfile(input_file):
+    print(f"Error: Path is not a file: '{input_file}'")
+    sys.exit(1)
+
+# load dfa rules
+dfa_rules_file = os.path.join(os.path.dirname(__file__), 'dfa-rules.txt')
 if not os.path.exists(dfa_rules_file):
-    print(f"Error: DFA rules file '{dfa_rules_file}' not found")
+    print(f"Error: DFA rules file not found: '{dfa_rules_file}'")
+    sys.exit(1)
+if not os.path.isfile(dfa_rules_file):
+    print(f"Error: DFA rules path is not a file: '{dfa_rules_file}'")
     sys.exit(1)
 
 try:
-    with open(input_file, 'r') as f:
+    with open(input_file, 'r', encoding='utf-8') as f:
         source_code = f.read()
+except PermissionError:
+    print(f"Error: Permission denied opening file '{input_file}'")
+    sys.exit(1)
 except Exception as e:
-    print(f"Error reading file: {e}")
+    print(f"Error: Failed to read '{input_file}': {e}")
     sys.exit(1)
 
 # initialize lexer
