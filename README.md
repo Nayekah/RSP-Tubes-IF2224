@@ -91,7 +91,7 @@ Tahap pertama ini berfokus pada pengembangan **Lexical Analyzer** yang berfungsi
 ### Preview
 
 <p align="center">
-    <img width="100%" src="https://github.com/user-attachments/assets/7e6ca091-af87-4776-8d1d-8eac54a29405" />
+    <img width="100%" src="https://github.com/user-attachments/assets/86695ab3-f917-430d-97c5-eae2255de686" />
 </p>
 
 ---
@@ -288,3 +288,4 @@ RSP • © 2025 • 13523004 - 13523090 - 13523098 - 13523044
 [git-url]: https://git-scm.com/
 [python-url]: https://www.python.org/
 [uv-url]: https://docs.astral.sh/uv/getting-started/installation/
+
