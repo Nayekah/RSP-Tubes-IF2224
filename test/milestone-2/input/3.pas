@@ -35,6 +35,6 @@ mulai
   untuk num1 := 1 ke 10 lakukan
     writeln(num1);
     
-  untuk num1 := 10 turun-ke 1 lakukan
+  untuk num1 := 10 turunke 1 lakukan
     writeln(num1);
 selesai.

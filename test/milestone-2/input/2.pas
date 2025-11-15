@@ -14,13 +14,13 @@ mulai
   
   jika x > y maka
     result := 3.14159
-  selain-itu jika x < y maka
+  selainitu jika x < y maka
     result := 2.71828
-  selain-itu jika x <> y maka
+  selainitu jika x <> y maka
     result := 1.41421
-  selain-itu jika x >= y maka
+  selainitu jika x >= y maka
     result := 0.0
-  selain-itu jika x <= y maka
+  selainitu jika x <= y maka
     result := -1.0;
   
   flag := (x = y) dan (y = z) atau tidak (x <> z);
