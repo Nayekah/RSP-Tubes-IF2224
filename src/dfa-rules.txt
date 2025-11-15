@@ -11,9 +11,9 @@ Final_state = State_ID, State_NUM, State_REAL, State_EXP, State_CHAR, State_SEMI
 # ------------------------------------------------------------
 TokenType_State_ID         = IDENTIFIER
 
-TokenType_State_NUM        = NUMBER
-TokenType_State_REAL       = NUMBER
-TokenType_State_EXP        = NUMBER
+TokenType_State_NUM        = INTEGER
+TokenType_State_REAL       = REAL
+TokenType_State_EXP        = EXP
 
 TokenType_State_CHAR       = CHAR_LITERAL
 TokenType_State_STR_QUOTE  = STRING_LITERAL
@@ -46,36 +46,40 @@ TokenType_State_RANGE      = RANGE_OPERATOR
 # KEYWORDS
 # ------------------------------------------------------------
 Keyword_program    = KEYWORD
-Keyword_var        = KEYWORD
-Keyword_begin      = KEYWORD
-Keyword_end        = KEYWORD
-Keyword_if         = KEYWORD
-Keyword_then       = KEYWORD
-Keyword_else       = KEYWORD
-Keyword_while      = KEYWORD
-Keyword_do         = KEYWORD
-Keyword_for        = KEYWORD
-Keyword_to         = KEYWORD
-Keyword_downto     = KEYWORD
+Keyword_mulai      = KEYWORD
+Keyword_selesai    = KEYWORD
+Keyword_variabel   = KEYWORD
+Keyword_konstanta  = KEYWORD
+Keyword_tipe       = KEYWORD
+Keyword_prosedur   = KEYWORD
+Keyword_fungsi     = KEYWORD
+Keyword_jika       = KEYWORD
+Keyword_maka       = KEYWORD
+Keyword_selain_itu = KEYWORD
+Keyword_selama     = KEYWORD
+Keyword_lakukan    = KEYWORD
+Keyword_untuk      = KEYWORD
+Keyword_ke         = KEYWORD
+Keyword_turun_ke   = KEYWORD
+Keyword_kasus      = KEYWORD
+Keyword_dari       = KEYWORD
+Keyword_ulangi     = KEYWORD
+Keyword_sampai     = KEYWORD
+Keyword_larik      = KEYWORD
+Keyword_rekaman    = KEYWORD
 Keyword_integer    = KEYWORD
 Keyword_real       = KEYWORD
 Keyword_boolean    = KEYWORD
 Keyword_char       = KEYWORD
-Keyword_array      = KEYWORD
-Keyword_of         = KEYWORD
-Keyword_procedure  = KEYWORD
-Keyword_function   = KEYWORD
-Keyword_const      = KEYWORD
-Keyword_type       = KEYWORD
 Keyword_true       = KEYWORD
 Keyword_false      = KEYWORD
 
 # Word operators
-Keyword_div        = ARITHMETIC_OPERATOR
 Keyword_mod        = ARITHMETIC_OPERATOR
-Keyword_and        = LOGICAL_OPERATOR
-Keyword_or         = LOGICAL_OPERATOR
-Keyword_not        = LOGICAL_OPERATOR
+Keyword_bagi       = ARITHMETIC_OPERATOR
+Keyword_dan        = LOGICAL_OPERATOR
+Keyword_atau       = LOGICAL_OPERATOR
+Keyword_tidak      = LOGICAL_OPERATOR
 
 # ------------------------------------------------------------
 # IDENTIFIERS letter (letter|digit|_ )*
