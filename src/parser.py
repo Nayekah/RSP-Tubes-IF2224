@@ -1,6 +1,6 @@
 from typing import List, Optional
 from src.tokens import Token
-from ast import ASTNode, TerminalNode, NonTerminalNode
+from src.ast import ASTNode, TerminalNode, NonTerminalNode
 
 
 class SyntaxError(Exception):

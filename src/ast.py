@@ -1,8 +1,9 @@
+from abc import ABC
 from typing import List, Optional
 from src.tokens import Token
 
 
-class ASTNode:
+class ASTNode(ABC):
     def __init__(self, node_type: str):
         self.node_type = node_type
         self.children: List['ASTNode'] = []
