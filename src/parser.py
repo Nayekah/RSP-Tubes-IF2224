@@ -52,128 +52,154 @@ class Parser:
         return self.advance()
 
     def parse(self) -> ASTNode:
-        return self.parse_program()
+        return self._parse_program()
 
-    def parse_program(self) -> NonTerminalNode:
-        # TODO: Person C
+
+    def _parse_program(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_program_header(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_program_header(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_declaration_part(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_block(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_const_declaration(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_declaration_part(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_type_declaration(self) -> NonTerminalNode:
-        # TODO: Person C
+
+    def _parse_const_declaration(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_var_declaration(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_type_declaration(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_identifier_list(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_type_definition(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_type(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_var_declaration(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_array_type(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_identifier_list(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_range(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_subprogram_declaration(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_subprogram_declaration(self) -> NonTerminalNode:
-        # TODO: Person C
+
+    def _parse_procedure_declaration(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_procedure_declaration(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_function_declaration(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_function_declaration(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_formal_parameter_list(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_formal_parameter_list(self) -> NonTerminalNode:
-        # TODO: Person C
+    def _parse_parameter_group(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_block(self) -> NonTerminalNode:
-        # TODO: Person C
+
+    def _parse_type(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_compound_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_array_type(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_statement_list(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_range(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_statement(self) -> Optional[NonTerminalNode]:
-        # TODO: Person B
+
+    def _parse_compound_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_assignment_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_statement_list(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_if_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_statement(self) -> Optional[NonTerminalNode]:
+        # TODO:
         pass
 
-    def parse_while_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_assignment_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_for_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_if_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_case_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_while_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_repeat_statement(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_for_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_procedure_call(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_case_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_parameter_list(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_repeat_statement(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_expression(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_procedure_function_call(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_simple_expression(self) -> NonTerminalNode:
-        # TODO: Person B
+
+    def _parse_parameter_list(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_term(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_expression(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_factor(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_simple_expression(self) -> NonTerminalNode:
+        # TODO:
         pass
 
-    def parse_function_call(self) -> NonTerminalNode:
-        # TODO: Person B
+    def _parse_term(self) -> NonTerminalNode:
+        # TODO:
+        pass
+
+    def _parse_factor(self) -> NonTerminalNode:
+        # TODO:
+        pass
+
+    def _parse_relational_operator(self) -> TerminalNode:
+        # TODO:
+        pass
+
+    def _parse_additive_operator(self) -> TerminalNode:
+        # TODO:
+        pass
+
+    def _parse_multiplicative_operator(self) -> TerminalNode:
+        # TODO:
+        pass
+
+    def _parse_value(self) -> TerminalNode:
+        # TODO:
         pass
