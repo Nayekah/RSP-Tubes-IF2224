@@ -36,17 +36,19 @@ class Parser:
         self.current += 1
         return token
 
-    def expect(self, token_type: str, value: str = None) -> Token:
+    def expect(self, type: str, value: str = None) -> Token:
         token = self.current_token()
         if token is None:
-            raise SyntaxError(f"unexpected end of file, expected {token_type}")
-        if token.token_type != token_type:
+            raise SyntaxError(f"unexpected end of file, expected {type}")
+        if token.type == "UNKNOWN":
+            raise SyntaxError(f"unknown token '{token.value}'", token.line)
+        if token.type != type:
             raise SyntaxError(
-                f"unexpected token {token.token_type}({token.value}), expected {token_type}",
+                f"unexpected token {token.type}({token.value}), expected {type}",
                 token.line)
         if value and token.value.lower() != value.lower():
             raise SyntaxError(
-                f"unexpected token {token.token_type}({token.value}), expected {token_type}({value})",
+                f"unexpected token {token.type}({token.value}), expected {type}({value})",
                 token.line)
         return self.advance()
 
