@@ -1,4 +1,11 @@
 program Multis;
+konstanta
+  MAX = 100;
+  PI = 3.14159;
+  
+tipe
+  Range = 1..100;
+
 variabel
   num1, num2: integer;
   real_num: real;
@@ -14,13 +21,6 @@ mulai
   Add := a + b;
 selesai;
 
-konstanta
-  MAX = 100;
-  PI = 3.14159;
-  
-tipe
-  Range = 1..100;
-  
 mulai
   num1 := 42;
   num2 := 0;
