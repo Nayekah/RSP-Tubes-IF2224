@@ -1,6 +1,6 @@
 from typing import List, Optional
 from src.tokens import Token
-from ast import ASTNode, TerminalNode, NonTerminalNode
+from src.ast import ASTNode, TerminalNode, NonTerminalNode
 
 
 class SyntaxError(Exception):
@@ -37,13 +37,13 @@ class Parser:
         self.current += 1
         return token
 
-    def expect(self, token_type: str, value: str = None) -> Token:
+    def expect(self, type: str, value: str = None) -> Token:
         token = self.current_token()
         if token is None:
-            raise SyntaxError(f"Unexpected end of file, expected {token_type}")
-        if token.token_type != token_type:
+            raise SyntaxError(f"Unexpected end of file, expected {type}")
+        if token.type != type:
             raise SyntaxError(
-                f"unexpected token {token.token_type}({token.value}), expected {token_type}",
+                f"unexpected token {token.type}({token.value}), expected {type}",
                 token.line, token.column)
         if value and token.value.lower() != value.lower():
             raise SyntaxError(
@@ -56,58 +56,231 @@ class Parser:
 
 
     def _parse_program(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """program = program_header block DOT"""
+
+        node = NonTerminalNode("program")
+        node.add_child(self._parse_program_header())
+        node.add_child(self._parse_block())
+        node.add_child(TerminalNode(self.expect("DOT")))
+
+        return node
 
     def _parse_program_header(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """program_header = KEYWORD(program) IDENTIFIER SEMICOLON"""
+
+        node = NonTerminalNode("program-header")
+        node.add_child(TerminalNode(self.expect("KEYWORD", "program")))
+        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        return node
 
     def _parse_block(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """block = declaration_part compound_statement"""
+
+        node = NonTerminalNode("block")
+        node.add_child(self._parse_declaration_part())
+        node.add_child(self._parse_compound_statement())
+
+        return node
 
     def _parse_declaration_part(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """declaration_part = { const_declaration } { type_declaration } { var_declaration } { subprogram_declaration }"""
+
+        node = NonTerminalNode("declaration-part")
+        token = self.current_token()
+
+        while token and \
+              token.type == "KEYWORD" and \
+              token.value.lower() == "konstanta":
+            
+            node.add_child(self._parse_const_declaration())
+
+        while token and \
+              token.type == "KEYWORD" and \
+              token.value.lower() == "tipe":
+            
+            node.add_child(self._parse_type_declaration())
+
+        while token and \
+              token.type == "KEYWORD" and \
+              token.value.lower() == "variabel":
+            
+            node.add_child(self._parse_var_declaration())
+
+        while token and \
+              token.type == "KEYWORD" and \
+              token.value.lower() in ["prosedur", "fungsi"]:
+            
+            node.add_child(self._parse_subprogram_declaration())
+
+        return node
 
 
     def _parse_const_declaration(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """const_declaration = KEYWORD(konstanta) IDENTIFIER RELATIONAL_OPERATOR(=) value SEMICOLON { IDENTIFIER RELATIONAL_OPERATOR(=) value SEMICOLON }"""
+        
+        node = NonTerminalNode("const-declaration")
+        node.add_child(TerminalNode(self.expect("KEYWORD", "konstanta")))
+
+        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+        node.add_child(TerminalNode(self.expect("RELATIONAL_OPERATOR", "=")))
+        node.add_child(self._parse_value())
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        token = self.current_token()
+        
+        while token and token.type == "IDENTIFIER":
+            node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+            node.add_child(TerminalNode(self.expect("RELATIONAL_OPERATOR", "=")))
+            node.add_child(self._parse_value())
+            node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        return node
 
     def _parse_type_declaration(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """type_declaration = KEYWORD(tipe) IDENTIFIER RELATIONAL_OPERATOR(=) type_definition SEMICOLON { IDENTIFIER RELATIONAL_OPERATOR(=) type_definition SEMICOLON }"""
+
+        node = NonTerminalNode("type-declaration")
+        node.add_child(TerminalNode(self.expect("KEYWORD", "tipe")))
+
+        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+        node.add_child(TerminalNode(self.expect("RELATIONAL_OPERATOR", "=")))
+        node.add_child(self._parse_type_definition())
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        token = self.current_token()
+
+        while token and token.type == "IDENTIFIER":
+            node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+            node.add_child(TerminalNode(self.expect("RELATIONAL_OPERATOR", "=")))
+            node.add_child(self._parse_type_definition())
+            node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        return node
 
     def _parse_type_definition(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """type_definition = LPARENTHESIS identifier_list RPARENTHESIS
+                           | array_type
+                           | record_type
+                           | range
+        """
+
+        node = NonTerminalNode("type-definition")
+        token = self.current_token()
+
+        if token and token.type == "LPARENTHESIS":
+            node.add_child(TerminalNode(self.expect("LPARENTHESIS")))
+            node.add_child(self._parse_identifier_list())
+            node.add_child(TerminalNode(self.expect("RPARENTHESIS")))
+        elif token and token.type == "KEYWORD" and token.value.lower() == "larik":
+            node.add_child(self._parse_array_type())
+        elif token and token.type == "KEYWORD" and token.value.lower() == "rekaman":
+            node.add_child(self._parse_record_type())
+        else:
+            node.add_child(self._parse_range())
+
+        return node
 
     def _parse_var_declaration(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """var_declaration = KEYWORD(variabel) identifier_list COLON type SEMICOLON { identifier_list COLON type SEMICOLON }"""
+        
+        node = NonTerminalNode("var-declaration")
+        node.add_child(TerminalNode(self.expect("KEYWORD", "variabel")))
+
+        node.add_child(self._parse_identifier_list())
+        node.add_child(TerminalNode(self.expect("COLON")))
+        node.add_child(self._parse_type())
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        token = self.current_token()
+
+        while token and token.type == "IDENTIFIER":
+            node.add_child(self._parse_identifier_list())
+            node.add_child(TerminalNode(self.expect("COLON")))
+            node.add_child(self._parse_type())
+            node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        return node
 
     def _parse_identifier_list(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """identifier_list = IDENTIFIER { COMMA IDENTIFIER }"""
+        
+        node = NonTerminalNode("identifier-list")
+        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+
+        token = self.current_token()
+
+        while token and token.type == "COMMA":
+            node.add_child(TerminalNode(self.expect("COMMA")))
+            node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+
+        return node
 
     def _parse_subprogram_declaration(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """subprogram_declaration = procedure_declaration | function_declaration"""
+        
+        token = self.current_token()
+
+        if token and token.type == "KEYWORD" and token.value.lower() == "prosedur":
+            return self._parse_procedure_declaration()
+        else:
+            return self._parse_function_declaration()
 
 
     def _parse_procedure_declaration(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """procedure_declaration = KEYWORD(prosedur) IDENTIFIER [ formal_parameter_list ] SEMICOLON block SEMICOLON"""
+        
+        node = NonTerminalNode("procedure-declaration")
+        node.add_child(TerminalNode(self.expect("KEYWORD", "prosedur")))
+        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+
+        token = self.current_token()
+
+        if token and token.type == "LPARENTHESIS":
+            node.add_child(self._parse_formal_parameter_list())
+
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+        node.add_child(self._parse_block())
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        return node
 
     def _parse_function_declaration(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """function_declaration = KEYWORD(fungsi) IDENTIFIER [ formal_parameter_list ] COLON type SEMICOLON block SEMICOLON"""
+        
+        node = NonTerminalNode("function-declaration")
+        node.add_child(TerminalNode(self.expect("KEYWORD", "fungsi")))
+        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+
+        token = self.current_token()
+
+        if token and token.type == "LPARENTHESIS":
+            node.add_child(self._parse_formal_parameter_list())
+
+        node.add_child(TerminalNode(self.expect("COLON")))
+        node.add_child(self._parse_type())
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+        node.add_child(self._parse_block())
+        node.add_child(TerminalNode(self.expect("SEMICOLON")))
+
+        return node
 
     def _parse_formal_parameter_list(self) -> NonTerminalNode:
-        # TODO:
-        pass
+        """formal_parameter_list = LPARENTHESIS parameter_group { SEMICOLON parameter_group } RPARENTHESIS"""
+        
+        node = NonTerminalNode("formal-parameter-list")
+        node.add_child(TerminalNode(self.expect("LPARENTHESIS")))
+        node.add_child(self._parse_parameter_group())
+        
+        token = self.current_token()
+
+        while token and token.type == "SEMICOLON":
+            node.add_child(TerminalNode(self.expect("SEMICOLON")))
+            node.add_child(self._parse_parameter_group())
+
+        node.add_child(TerminalNode(self.expect("RPARENTHESIS")))
+        return node
 
     def _parse_parameter_group(self) -> NonTerminalNode:
         # TODO:
