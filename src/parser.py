@@ -305,9 +305,7 @@ class Parser:
             token = self.current_token()
 
         node.add_child(self._parse_identifier_list())
-
         node.add_child(TerminalNode(self.expect("COLON")))
-
         node.add_child(self._parse_type())
 
         return node
@@ -325,9 +323,15 @@ class Parser:
                 node.add_child(TerminalNode(self.expect("KEYWORD", keyword_lower)))
             elif keyword_lower == "larik":
                 node.add_child(self._parse_array_type())
+            else:
+                raise SyntaxError(f"unexpected keyword '{token.value}' in type", token.line)
         elif token and token.type == "IDENTIFIER":
-            # User-defined type identifier
             node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+        else:
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}) in type", token.line)
+            else:
+                raise SyntaxError("unexpected end of file in type")
 
         return node
 
@@ -344,11 +348,11 @@ class Parser:
         token = self.current_token()
         while token and token.type == "SEMICOLON":
             node.add_child(TerminalNode(self.expect("SEMICOLON")))
-            # Check if next token is 'selesai' (trailing semicolon case)
+
             token = self.current_token()
             if token and token.type == "KEYWORD" and token.value == "selesai":
                 break
-            # Otherwise, parse another field
+
             node.add_child(self._parse_identifier_list())
             node.add_child(TerminalNode(self.expect("COLON")))
             node.add_child(self._parse_type())
@@ -541,23 +545,25 @@ class Parser:
     def _parse_repeat_statement(self) -> NonTerminalNode:
         """ repeat_statement = KEYWORD(ulangi) statement_list KEYWORD(sampai) expression """
 
-        node = NonTerminalNode("repeat_statement")
+        node = NonTerminalNode("repeat-statement")
         node.add_child(TerminalNode(self.expect("KEYWORD", "ulangi")))
         node.add_child(self._parse_statement_list())
         node.add_child(TerminalNode(self.expect("KEYWORD", "sampai")))
         node.add_child(self._parse_expression())
 
+        return node
+
     def _parse_procedure_function_call(self) -> NonTerminalNode:
         """ procedure_function_call = IDENTIFIER LPARENTHESIS [ parameter_list ] RPARENTHESIS """
-        
-        node = NonTerminalNode("procedure_function_call")
+
+        node = NonTerminalNode("procedure-function-call")
         node.add_child(TerminalNode(self.expect("IDENTIFIER")))
         node.add_child(TerminalNode(self.expect("LPARENTHESIS")))
 
         token = self.current_token()
         if token and token.type != "RPARENTHESIS":
             node.add_child(self._parse_parameter_list())
-        
+
         node.add_child(TerminalNode(self.expect("RPARENTHESIS")))
 
         return node
@@ -565,15 +571,14 @@ class Parser:
     def _parse_parameter_list(self) -> NonTerminalNode:
         """parameter_list = expression { COMMA expression }"""
 
-        token = self.current_token()
-        node = NonTerminalNode("parameter_list")
+        node = NonTerminalNode("parameter-list")
 
         node.add_child(self._parse_expression())
-        
+
         token = self.current_token()
         while token and token.type == "COMMA":
             node.add_child(TerminalNode(self.expect("COMMA")))
-            node.add_child(self._parse_simple_expression())
+            node.add_child(self._parse_expression())
             token = self.current_token()
 
         return node
@@ -587,7 +592,7 @@ class Parser:
         node.add_child(self._parse_simple_expression())
 
         token = self.current_token()
-        if token.type == "RELATIONAL_OPERATOR":
+        if token and token.type == "RELATIONAL_OPERATOR":
             node.add_child(self._parse_relational_operator())
             node.add_child(self._parse_simple_expression())
 
@@ -597,9 +602,9 @@ class Parser:
         """ simple_expression = [ ARITHMETIC_OPERATOR(+) | ARITHMETIC_OPERATOR(-) ] term { additive_operator term } """
 
         token = self.current_token()
-        node = NonTerminalNode("simple_expression")
+        node = NonTerminalNode("simple-expression")
 
-        if token.type == "ARITHMETIC_OPERATOR" and token.value in ["+", "-"]:
+        if token and token.type == "ARITHMETIC_OPERATOR" and token.value in ["+", "-"]:
             node.add_child(TerminalNode(self.expect("ARITHMETIC_OPERATOR")))
 
         node.add_child(self._parse_term())
@@ -621,9 +626,10 @@ class Parser:
     def _parse_term(self) -> NonTerminalNode:
         """ term = factor { multiplicative_operator factor } """
         
-        token = self.current_token()
         node = NonTerminalNode("term")
         node.add_child(self._parse_factor())
+
+        token = self.current_token()
         while token:
             if token.type == "ARITHMETIC_OPERATOR" and token.value in ["*", "/", "bagi", "mod"]:
                 node.add_child(self._parse_multiplicative_operator())
@@ -632,12 +638,12 @@ class Parser:
                 node.add_child(self._parse_multiplicative_operator())
                 node.add_child(self._parse_factor())
             else:
-                break;
+                break
             token = self.current_token()
         return node
 
     def _parse_factor(self) -> NonTerminalNode:
-        """ factor = IDENTIFIER [ LBRACKET expression RBRACKET ]
+        """ factor = IDENTIFIER { LBRACKET expression RBRACKET } { DOT IDENTIFIER }
        | INTEGER
        | REAL
        | EXP
@@ -650,22 +656,33 @@ class Parser:
 
         token = self.current_token()
         node = NonTerminalNode("factor")
-        if token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
-            node.add_child(self.advance())
-        elif token.type == "IDENTIFIER":
+
+        if token and token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
+            node.add_child(TerminalNode(self.advance()))
+        elif token and token.type == "IDENTIFIER":
             next_token = self.peek()
-            node.add_child(TerminalNode(self.expect("IDENTIFIER")))
-            if next_token.type == "LBRACKET":
-                node.add_child(TerminalNode(self.expect("LBRACKET")))
-                node.add_child(self._parse_expression())
-                node.add_child(TerminalNode(self.expect("RBRACKET")))
-            elif next_token.type == "LPARENTHESIS":
-                node.add_child(self._parse_procedure_function_call)
-        elif token.type == "LPARENTHESIS":
+            if next_token and next_token.type == "LPARENTHESIS":
+                node.add_child(self._parse_procedure_function_call())
+            else:
+                node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+
+                token = self.current_token()
+                while token and token.type == "LBRACKET":
+                    node.add_child(TerminalNode(self.expect("LBRACKET")))
+                    node.add_child(self._parse_expression())
+                    node.add_child(TerminalNode(self.expect("RBRACKET")))
+                    token = self.current_token()
+
+                while token and token.type == "DOT":
+                    node.add_child(TerminalNode(self.expect("DOT")))
+                    node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+                    token = self.current_token()
+        elif token and token.type == "LPARENTHESIS":
             node.add_child(TerminalNode(self.expect("LPARENTHESIS")))
             node.add_child(self._parse_expression())
-        elif token.type == "LOGICAL_OPERATOR" and token.value.lower() == "tidak":
-            node.add_child(TerminalNode("LOGICAL_OPERATOR", "tidak"))
+            node.add_child(TerminalNode(self.expect("RPARENTHESIS")))
+        elif token and token.type == "LOGICAL_OPERATOR" and token.value.lower() == "tidak":
+            node.add_child(TerminalNode(self.expect("LOGICAL_OPERATOR", "tidak")))
             node.add_child(self._parse_factor())
 
         return node
@@ -699,6 +716,7 @@ class Parser:
                         | ARITHMETIC_OPERATOR(mod) 
                         | LOGICAL_OPERATOR(dan)
         """
+        
         token = self.current_token()
         if token and token.type == "ARITHMETIC_OPERATOR" and token.value in ["*", "/", "bagi", "mod"]:
             return TerminalNode(self.expect("ARITHMETIC_OPERATOR"))
@@ -710,5 +728,5 @@ class Parser:
         """ value = INTEGER | REAL | EXP | CHAR_LITERAL | STRING_LITERAL """
 
         token = self.current_token()
-        if token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
+        if token and token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
             return TerminalNode(self.advance())
