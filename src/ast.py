@@ -26,7 +26,7 @@ class TerminalNode(ASTNode):
 
     def __repr__(self) -> str:
         if self.token:
-            return f"{self.token.token_type}({self.token.value})"
+            return f"{self.token.type}({self.token.value})"
         return "TERMINAL(None)"
 
 
