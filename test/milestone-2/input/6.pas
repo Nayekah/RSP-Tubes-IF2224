@@ -1,4 +1,4 @@
-program ContohIndonesia;
+program TestRekaman;
 
 konstanta
   MAKS = 5;
