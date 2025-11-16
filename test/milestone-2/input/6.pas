@@ -17,5 +17,5 @@ variabel
   total: integer;
 
 mulai
-    angka := 7 + ((2 + 3)) + a[(5 + 5) * 7][a].info + todo(parameter);
+    angka := 7 + ((2 + 3)) + a[(5 + 5) * 7][a].info + todo(val);
 selesai.
