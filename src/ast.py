@@ -20,11 +20,11 @@ class ASTNode(ABC):
         for i, child in enumerate(self.children):
             is_last_child = (i == len(self.children) - 1)
             extension = "    " if is_last else "│   "
-            # Check if child is an ASTNode or a Token
+            
             if isinstance(child, ASTNode):
                 result += child.__str__(indent + extension, is_last_child)
             else:
-                # Handle Token objects that don't have the extended __str__ signature
+                # handle Token (don't have the extended __str__ signature)
                 connector_child = "└── " if is_last_child else "├── "
                 result += indent + extension + connector_child + str(child) + "\n"
 

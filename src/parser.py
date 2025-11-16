@@ -52,6 +52,14 @@ class Parser:
                 token.line)
         return self.advance()
 
+    def _require_match(self, node: NonTerminalNode, context: str):
+        if not node.children:
+            token = self.current_token()
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}) in {context}", token.line)
+            else:
+                raise SyntaxError(f"unexpected end of file in {context}")
+
     def parse(self, tokens: List[Token]) -> ASTNode:
         self.tokens = tokens
         self.current = 0
@@ -93,31 +101,19 @@ class Parser:
         node = NonTerminalNode("declaration-part")
         token = self.current_token()
 
-        while token and \
-              token.type == "KEYWORD" and \
-              token.value.lower() == "konstanta":
-
+        while token and token.type == "KEYWORD" and token.value.lower() == "konstanta":
             node.add_child(self._parse_const_declaration())
             token = self.current_token()
 
-        while token and \
-              token.type == "KEYWORD" and \
-              token.value.lower() == "tipe":
-
+        while token and token.type == "KEYWORD" and token.value.lower() == "tipe":
             node.add_child(self._parse_type_declaration())
             token = self.current_token()
 
-        while token and \
-              token.type == "KEYWORD" and \
-              token.value.lower() == "variabel":
-
+        while token and token.type == "KEYWORD" and token.value.lower() == "variabel":
             node.add_child(self._parse_var_declaration())
             token = self.current_token()
 
-        while token and \
-              token.type == "KEYWORD" and \
-              token.value.lower() in ["prosedur", "fungsi"]:
-
+        while token and token.type == "KEYWORD" and token.value.lower() in ["prosedur", "fungsi"]:
             node.add_child(self._parse_subprogram_declaration())
             token = self.current_token()
 
@@ -189,6 +185,7 @@ class Parser:
         else:
             node.add_child(self._parse_range())
 
+        self._require_match(node, "type-definition")
         return node
 
     def _parse_var_declaration(self) -> NonTerminalNode:
@@ -230,13 +227,18 @@ class Parser:
 
     def _parse_subprogram_declaration(self) -> NonTerminalNode:
         """subprogram_declaration = procedure_declaration | function_declaration"""
-        
+
         token = self.current_token()
 
         if token and token.type == "KEYWORD" and token.value.lower() == "prosedur":
             return self._parse_procedure_declaration()
-        else:
+        elif token and token.type == "KEYWORD" and token.value.lower() == "fungsi":
             return self._parse_function_declaration()
+        else:
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}) in subprogram declaration", token.line)
+            else:
+                raise SyntaxError("unexpected end of file in subprogram declaration")
 
 
     def _parse_procedure_declaration(self) -> NonTerminalNode:
@@ -302,7 +304,6 @@ class Parser:
 
         if token and token.type == "KEYWORD" and token.value.lower() == "variabel":
             node.add_child(TerminalNode(self.expect("KEYWORD", "variabel")))
-            token = self.current_token()
 
         node.add_child(self._parse_identifier_list())
         node.add_child(TerminalNode(self.expect("COLON")))
@@ -312,27 +313,21 @@ class Parser:
 
 
     def _parse_type(self) -> NonTerminalNode:
-        """type = KEYWORD(integer) | KEYWORD(real) | KEYWORD(boolean) | KEYWORD(char) | array_type | IDENTIFIER"""
+        """type = KEYWORD(integer) | KEYWORD(real) | KEYWORD(boolean) | KEYWORD(char) | KEYWORD(string) | array_type | IDENTIFIER"""
 
         node = NonTerminalNode("type")
         token = self.current_token()
 
         if token and token.type == "KEYWORD":
             keyword_lower = token.value.lower()
-            if keyword_lower in ["integer", "real", "boolean", "char"]:
+            if keyword_lower in ["integer", "real", "boolean", "char", "string"]:
                 node.add_child(TerminalNode(self.expect("KEYWORD", keyword_lower)))
             elif keyword_lower == "larik":
                 node.add_child(self._parse_array_type())
-            else:
-                raise SyntaxError(f"unexpected keyword '{token.value}' in type", token.line)
         elif token and token.type == "IDENTIFIER":
             node.add_child(TerminalNode(self.expect("IDENTIFIER")))
-        else:
-            if token:
-                raise SyntaxError(f"unexpected token {token.type}({token.value}) in type", token.line)
-            else:
-                raise SyntaxError("unexpected end of file in type")
 
+        self._require_match(node, "type")
         return node
 
     def _parse_record_type(self) -> NonTerminalNode:
@@ -350,7 +345,7 @@ class Parser:
             node.add_child(TerminalNode(self.expect("SEMICOLON")))
 
             token = self.current_token()
-            if token and token.type == "KEYWORD" and token.value == "selesai":
+            if token and token.type == "KEYWORD" and token.value.lower() == "selesai":
                 break
 
             node.add_child(self._parse_identifier_list())
@@ -416,19 +411,20 @@ class Parser:
         return node
 
     def _parse_statement(self) -> Optional[NonTerminalNode]:
-        """statement = [ assignment_statement
-                      | if_statement
-                      | while_statement
-                      | for_statement
-                      | case_statement
-                      | repeat_statement
-                      | procedure_function_call
-                      | compound_statement ]
+        """
+        statement = [ assignment_statement
+                  | if_statement
+                  | while_statement
+                  | for_statement
+                  | case_statement
+                  | repeat_statement
+                  | procedure_function_call
+                  | compound_statement ]
         """
 
         token = self.current_token()
 
-        if token is None:
+        if not token:
             return None
 
         if token.type == "KEYWORD":
@@ -452,20 +448,33 @@ class Parser:
         elif token.type == "IDENTIFIER":
             next_token = self.peek()
 
-            if next_token and next_token.type == "ASSIGN_OPERATOR":
-                return self._parse_assignment_statement()
-            elif next_token and next_token.type == "LPARENTHESIS":
+            if next_token and next_token.type == "LPARENTHESIS":
                 return self._parse_procedure_function_call()
+            elif next_token and next_token.type in ["ASSIGN_OPERATOR", "LBRACKET", "DOT"]:
+                return self._parse_assignment_statement()
             else:
                 return None
         else:
             return None
 
     def _parse_assignment_statement(self) -> NonTerminalNode:
-        """assignment_statement = IDENTIFIER ASSIGN_OPERATOR expression"""
+        """assignment_statement = IDENTIFIER { LBRACKET expression RBRACKET } { DOT IDENTIFIER } ASSIGN_OPERATOR expression"""
 
         node = NonTerminalNode("assignment-statement")
         node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+
+        token = self.current_token()
+        while token and token.type == "LBRACKET":
+            node.add_child(TerminalNode(self.expect("LBRACKET")))
+            node.add_child(self._parse_expression())
+            node.add_child(TerminalNode(self.expect("RBRACKET")))
+            token = self.current_token()
+
+        while token and token.type == "DOT":
+            node.add_child(TerminalNode(self.expect("DOT")))
+            node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+            token = self.current_token()
+
         node.add_child(TerminalNode(self.expect("ASSIGN_OPERATOR")))
         node.add_child(self._parse_expression())
 
@@ -506,15 +515,20 @@ class Parser:
         node.add_child(TerminalNode(self.expect("IDENTIFIER")))
         node.add_child(TerminalNode(self.expect("ASSIGN_OPERATOR")))
         node.add_child(self._parse_expression())
-    
+
         token = self.current_token()
         if token and token.type == "KEYWORD" and token.value.lower() in ["ke", "turunke"]:
             node.add_child(TerminalNode(self.expect("KEYWORD")))
-    
+        else:
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}), expected KEYWORD(ke) or KEYWORD(turunke)", token.line)
+            else:
+                raise SyntaxError("unexpected end of file, expected KEYWORD(ke) or KEYWORD(turunke)")
+
         node.add_child(self._parse_expression())
         node.add_child(TerminalNode(self.expect("KEYWORD", "lakukan")))
         node.add_child(self._parse_statement())
-    
+
         return node
 
     def _parse_case_statement(self) -> NonTerminalNode:
@@ -524,22 +538,22 @@ class Parser:
         node.add_child(TerminalNode(self.expect("KEYWORD", "kasus")))
         node.add_child(self._parse_expression())
         node.add_child(TerminalNode(self.expect("KEYWORD", "dari")))
-    
+
         node.add_child(self._parse_value())
         node.add_child(TerminalNode(self.expect("COLON")))
         node.add_child(self._parse_statement())
         node.add_child(TerminalNode(self.expect("SEMICOLON")))
-    
+
         token = self.current_token()
         while token and token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
             node.add_child(self._parse_value())
             node.add_child(TerminalNode(self.expect("COLON")))
             node.add_child(self._parse_statement())
             node.add_child(TerminalNode(self.expect("SEMICOLON")))
-        token = self.current_token()
-    
+            token = self.current_token()
+
         node.add_child(TerminalNode(self.expect("KEYWORD", "selesai")))
-    
+
         return node
 
     def _parse_repeat_statement(self) -> NonTerminalNode:
@@ -585,10 +599,8 @@ class Parser:
 
     def _parse_expression(self) -> NonTerminalNode:
         """expression = simple_expression [ relational_operator simple_expression ]"""
-        
-        token = self.current_token()
+
         node = NonTerminalNode("expression")
-        
         node.add_child(self._parse_simple_expression())
 
         token = self.current_token()
@@ -601,8 +613,8 @@ class Parser:
     def _parse_simple_expression(self) -> NonTerminalNode:
         """ simple_expression = [ ARITHMETIC_OPERATOR(+) | ARITHMETIC_OPERATOR(-) ] term { additive_operator term } """
 
-        token = self.current_token()
         node = NonTerminalNode("simple-expression")
+        token = self.current_token()
 
         if token and token.type == "ARITHMETIC_OPERATOR" and token.value in ["+", "-"]:
             node.add_child(TerminalNode(self.expect("ARITHMETIC_OPERATOR")))
@@ -610,48 +622,37 @@ class Parser:
         node.add_child(self._parse_term())
 
         token = self.current_token()
-        while token:
-            if token.type == "ARITHMETIC_OPERATOR" and token.value in ["+", "-"]:
-                node.add_child(self._parse_additive_operator())
-                node.add_child(self._parse_term())
-            elif token.type == "LOGICAL_OPERATOR" and token.value.lower() == "atau":
-                node.add_child(self._parse_additive_operator())
-                node.add_child(self._parse_term())
-            else:
-                break
+        while token and ((token.type == "ARITHMETIC_OPERATOR" and token.value in ["+", "-"]) or (token.type == "LOGICAL_OPERATOR" and token.value.lower() == "atau")):
+            node.add_child(self._parse_additive_operator())
+            node.add_child(self._parse_term())
             token = self.current_token()
 
         return node
 
     def _parse_term(self) -> NonTerminalNode:
         """ term = factor { multiplicative_operator factor } """
-        
+
         node = NonTerminalNode("term")
         node.add_child(self._parse_factor())
 
         token = self.current_token()
-        while token:
-            if token.type == "ARITHMETIC_OPERATOR" and token.value in ["*", "/", "bagi", "mod"]:
-                node.add_child(self._parse_multiplicative_operator())
-                node.add_child(self._parse_factor())
-            elif token.type == "LOGICAL_OPERATOR" and token.value.lower() == "dan":
-                node.add_child(self._parse_multiplicative_operator())
-                node.add_child(self._parse_factor())
-            else:
-                break
+        while token and ((token.type == "ARITHMETIC_OPERATOR" and token.value in ["*", "/", "bagi", "mod"]) or (token.type == "LOGICAL_OPERATOR" and token.value.lower() == "dan")):
+            node.add_child(self._parse_multiplicative_operator())
+            node.add_child(self._parse_factor())
             token = self.current_token()
+
         return node
 
     def _parse_factor(self) -> NonTerminalNode:
         """ factor = IDENTIFIER { LBRACKET expression RBRACKET } { DOT IDENTIFIER }
-       | INTEGER
-       | REAL
-       | EXP
-       | CHAR_LITERAL
-       | STRING_LITERAL
-       | LPARENTHESIS expression RPARENTHESIS
-       | LOGICAL_OPERATOR(tidak) factor
-       | procedure_function_call
+                   | INTEGER
+                   | REAL
+                   | EXP
+                   | CHAR_LITERAL
+                   | STRING_LITERAL
+                   | LPARENTHESIS expression RPARENTHESIS
+                   | LOGICAL_OPERATOR(tidak) factor
+                   | procedure_function_call
         """
 
         token = self.current_token()
@@ -685,44 +686,53 @@ class Parser:
             node.add_child(TerminalNode(self.expect("LOGICAL_OPERATOR", "tidak")))
             node.add_child(self._parse_factor())
 
+        self._require_match(node, "factor")
         return node
 
     def _parse_relational_operator(self) -> TerminalNode:
-        """ relational_operator = RELATIONAL_OPERATOR(=) 
-                    | RELATIONAL_OPERATOR(<>) 
-                    | RELATIONAL_OPERATOR(<) 
-                    | RELATIONAL_OPERATOR(<=) 
-                    | RELATIONAL_OPERATOR(>) 
-                    | RELATIONAL_OPERATOR(>=)
+        """ 
+        relational_operator = RELATIONAL_OPERATOR(=)
+                            | RELATIONAL_OPERATOR(<>)
+                            | RELATIONAL_OPERATOR(<)
+                            | RELATIONAL_OPERATOR(<=)
+                            | RELATIONAL_OPERATOR(>)
+                            | RELATIONAL_OPERATOR(>=)
         """
-        token = self.current_token()
-
-        if token and token.type == "RELATIONAL_OPERATOR" and token.value in ["=", "<>", "<", "<=", ">", ">="]:
-            return TerminalNode(self.expect("RELATIONAL_OPERATOR"))
+        return TerminalNode(self.expect("RELATIONAL_OPERATOR"))
 
     def _parse_additive_operator(self) -> TerminalNode:
         """ additive_operator = ARITHMETIC_OPERATOR(+) | ARITHMETIC_OPERATOR(-) | LOGICAL_OPERATOR(atau) """
-        
+
         token = self.current_token()
-        if token and token.type == "ARITHMETIC_OPERATOR" and token.value in ["+", "-"]:
+        if token and token.type == "ARITHMETIC_OPERATOR":
             return TerminalNode(self.expect("ARITHMETIC_OPERATOR"))
-        elif token and token.type == "LOGICAL_OPERATOR" and token.value == "atau":
-            return TerminalNode(self.expect("LOGICAL_OPERATOR", "atau"))
+        elif token and token.type == "LOGICAL_OPERATOR":
+            return TerminalNode(self.expect("LOGICAL_OPERATOR"))
+        else:
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}) in additive operator", token.line)
+            else:
+                raise SyntaxError("unexpected end of file in additive operator")
 
     def _parse_multiplicative_operator(self) -> TerminalNode:
-        """ multiplicative_operator = ARITHMETIC_OPERATOR(*) 
-                        | ARITHMETIC_OPERATOR(/) 
-                        | ARITHMETIC_OPERATOR(bagi) 
-                        | ARITHMETIC_OPERATOR(mod) 
-                        | LOGICAL_OPERATOR(dan)
         """
-        
-        token = self.current_token()
-        if token and token.type == "ARITHMETIC_OPERATOR" and token.value in ["*", "/", "bagi", "mod"]:
-            return TerminalNode(self.expect("ARITHMETIC_OPERATOR"))
-        elif token and token.type == "LOGICAL_OPERATOR" and token.value.lower() == "dan":
-            return TerminalNode(self.expect("LOGICAL_OPERATOR", "dan"))
+        multiplicative_operator = ARITHMETIC_OPERATOR(*)
+                                | ARITHMETIC_OPERATOR(/)
+                                | ARITHMETIC_OPERATOR(bagi)
+                                | ARITHMETIC_OPERATOR(mod)
+                                | LOGICAL_OPERATOR(dan)
+        """
 
+        token = self.current_token()
+        if token and token.type == "ARITHMETIC_OPERATOR":
+            return TerminalNode(self.expect("ARITHMETIC_OPERATOR"))
+        elif token and token.type == "LOGICAL_OPERATOR":
+            return TerminalNode(self.expect("LOGICAL_OPERATOR"))
+        else:
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}) in multiplicative operator", token.line)
+            else:
+                raise SyntaxError("unexpected end of file in multiplicative operator")
 
     def _parse_value(self) -> TerminalNode:
         """ value = INTEGER | REAL | EXP | CHAR_LITERAL | STRING_LITERAL """
@@ -730,3 +740,8 @@ class Parser:
         token = self.current_token()
         if token and token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
             return TerminalNode(self.advance())
+        else:
+            if token:
+                raise SyntaxError(f"unexpected token {token.type}({token.value}) in value", token.line)
+            else:
+                raise SyntaxError("unexpected end of file in value")
