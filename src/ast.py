@@ -8,11 +8,21 @@ class ASTNode(ABC):
         self.node_type = node_type
         self.children: List['ASTNode'] = []
         self.line: Optional[int] = None
-        self.column: Optional[int] = None
 
     def add_child(self, child: 'ASTNode') -> None:
         if child is not None:
             self.children.append(child)
+
+    def __str__(self, indent: str = "", is_last: bool = True) -> str:
+        connector = "└── " if is_last else "├── "
+        result = indent + connector + repr(self) + "\n"
+
+        for i, child in enumerate(self.children):
+            is_last_child = (i == len(self.children) - 1)
+            extension = "    " if is_last else "│   "
+            result += child.__str__(indent + extension, is_last_child)
+
+        return result
 
     def __repr__(self) -> str:
         return f"<{self.node_type}>"
@@ -23,11 +33,10 @@ class TerminalNode(ASTNode):
         super().__init__("terminal")
         self.token = token
         self.line = token.line if token else None
-        self.column = token.column if token else None
 
     def __repr__(self) -> str:
         if self.token:
-            return f"{self.token.token_type}({self.token.value})"
+            return f"{self.token.type}({self.token.value})"
         return "TERMINAL(None)"
 
 
