@@ -1,5 +1,5 @@
 # RSP-Tubes-IF2224
-> Program Lexical Analyzer untuk bahasa PASCAL-S menggunakan Deterministic Finite Automaton (DFA) dengan Bahasa Python
+> Compiler untuk bahasa PASCAL-S dengan menggunakan Bahasa Python
 
 <br>
 
@@ -75,7 +75,7 @@ Repository ini dibuat untuk memenuhi Tugas Besar Mata Kuliah Teori Bahasa Formal
 
 #### **Milestone 1: Lexical Analysis**
 
-Tahap pertama ini berfokus pada pengembangan **Lexical Analyzer** yang berfungsi untuk melakukan tokenisasi kode sumber bahasa PASCAL-S menggunakan pendekatan Deterministic Finite Automaton (DFA).
+Tahap pertama berfokus pada pengembangan **Lexical Analyzer** yang berfungsi untuk melakukan tokenisasi kode sumber bahasa PASCAL-S menggunakan pendekatan Deterministic Finite Automaton (DFA).
 
 **Komponen yang diimplementasikan:**
 1. **DFA (Deterministic Finite Automaton)** - Mesin state untuk pengenalan pola token
@@ -83,8 +83,18 @@ Tahap pertama ini berfokus pada pengembangan **Lexical Analyzer** yang berfungsi
 3. **Token Generator** - Pembangkit token berdasarkan aturan DFA
 4. **Rule-based Processing** - Pemrosesan berbasis aturan transisi dari file `dfa-rules.txt`
 
+#### **Milestone 2: Syntax Analysis (Parser)**
+
+Tahap kedua berfokus pada pengembangan **Syntax Analyzer (Parser)** berbasis **recursive descent** yang memeriksa urutan token hasil proses lexical analysis dan membangun parse tree/AST sesuai dengan grammar bahasa PASCAL-S.
+
+**Komponen yang diimplementasikan:**
+1. **Abstraksi Grammar & AST** - Representasi struktur program PASCAL-S menggunakan node terminal dan non-terminal pada `ast.py` berdasarkan spesifikasi grammar EBNF.
+2. **Recursive Descent Parser** - Implementasi fungsi-fungsi parsing rekursif (top-down, satu fungsi per non-terminal) pada `parser.py` sesuai dengan definisi grammar EBNF.
+3. **Error Handling Sintaks** - Kelas `SyntaxError` yang memberikan pesan kesalahan beserta informasi baris untuk memudahkan debugging.
+4. **Parse Tree Visualization** - Pembangunan dan pencetakan parse tree dalam bentuk hierarki teks berdasarkan AST yang dihasilkan.
+
 > [!TIP]
-> Milestone selanjutnya akan mencakup Syntax Analysis (Parser), Semantic Analysis, dan Code Generation untuk melengkapi compiler PASCAL-S.
+> Milestone selanjutnya setelah Syntax Analysis akan mencakup Semantic Analysis dan Code Generation untuk melengkapi compiler PASCAL-S.
 
 ---
 
@@ -146,33 +156,21 @@ Tahap pertama ini berfokus pada pengembangan **Lexical Analyzer** yang berfungsi
 
 <br>
 
-**Buat file [dfa-rules.txt](src/dfa-rules.txt) berisi aturan transisi DFA dengan format:**
-```
-<current_state> <input_character> <next_state>
-```
-
-Contoh:
-```
-S0 a S1
-S1 b S2
-S2 c S3_ACCEPT
-```
-
-**Jalankan program lexical analyzer:**
+**Jalankan program syntax analyzer:**
 
 ```bash
 # Format umum:
 uv run -m src.main --<milestone> <filename.pas>
 
 # Contoh:
-uv run -m src.main --milestone-1 1.pas
+uv run -m src.main --milestone-2 1.pas
 ```
 
 **Parameter:**
-- `--<milestone>`: Menentukan milestone/fase testing (misal: `--milestone-1`)
+- `--<milestone>`: Menentukan milestone/fase testing (misal: `--milestone-2`)
 - `<filename.pas>`: Nama file PASCAL source code yang akan dianalisis (harus berekstensi `.pas`)
 
-**Contoh input file** (`test/milestone-1/input/1.pas`):
+**Contoh input file** (`test/milestone-2/input/1.pas`):
 ```pascal
 program HelloWorld;
 begin
@@ -181,46 +179,42 @@ end.
 ```
 
 **Output:**
-Program akan menampilkan daftar token yang dikenali beserta jenisnya.
+Program akan menampilkan parse tree berdasarkan grammar yang telah didefinisikan.
 
 ---
 
 ### Struktur Folder
 
 ```
-└── RSP-Tubes-IF2224/
-    ├── .gitignore
-    ├── .python-version
-    ├── .yapfrc
-    ├── pyproject.toml
+.
+└── RSP-Tubes-IF2224
     ├── README.md
-    ├── uv.lock
-    ├── main.py
+    ├── doc
+        ├── Laporan-2-RSP.pdf
+    │   └── Laporan-1-RSP.pdf
     ├── format.bat
     ├── format.sh
-    │
-    ├── src/
-    │   ├── main.py              # Entry point program
-    │   ├── dfa.py               # Implementasi DFA
-    │   ├── lexer.py             # Implementasi Lexer
-    │   ├── tokens.py            # Definisi Token
-    │   ├── dfa-rules.txt        # Aturan transisi DFA
-    │   └── __pycache__/
-    │
-    ├── test/
-    │   └── milestone-1/
-    │       ├── input/           # File test case (.pas)
-    │       │   ├── 1.pas
-    │       │   ├── 2.pas
-    │       │   └── ...
-    │       └── output/          # Expected output
-    │           ├── output1.txt
-    │           ├── output2.txt
-    │           └── ...
-    │
-    ├── doc/                     # Dokumentasi laporan
-    │
-    └── .venv/                   # Virtual environment
+    ├── pyproject.toml
+    ├── src
+    │   ├── ast.py
+    │   ├── dfa-rules.txt
+    │   ├── dfa.py
+    │   ├── lexer.py
+    │   ├── main.py
+    │   ├── parser.py
+    │   └── tokens.py
+    ├── test
+    │   ├── milestone-1
+    │   │   ├── input
+    │   │   │   └── *.pas
+    │   │   └── output
+    │   │       └── output*.txt
+    │   └── milestone-2
+    │       ├── input
+    │       │   └── *.pas
+    │       └── output
+    │           └── output*.txt
+    └── uv.lock
 ```
 
 ---
@@ -239,8 +233,9 @@ Program akan menampilkan daftar token yang dikenali beserta jenisnya.
 <td>Razi Rachman Widyadhana</td>
 <td>13523004</td>
 <td>
-  <code>dfa.py</code><br/>
-  Diagram DFA<br/>
+  <code>ast.py</code><br/>
+  <code>parser.py</code><br/>
+  Abstraksi grammar<br/>
   Laporan (Bab I dan III)
 </td>
 <td>25%</td>
@@ -249,9 +244,10 @@ Program akan menampilkan daftar token yang dikenali beserta jenisnya.
 <td>Nayaka Ghana Subrata</td>
 <td>13523090</td>
 <td>
-  <code>lexer.py</code><br/>
-  Diagram DFA<br/>
-  Laporan (Bab IV)<br/>
+  <code>main.py</code><br/>
+  <code>parser.py</code><br/>
+  Laporan (Bab III dan IV)<br/>
+  Abstraksi grammar<br/>
   Generasi Test Case
 </td>
 <td>25%</td>
@@ -260,10 +256,9 @@ Program akan menampilkan daftar token yang dikenali beserta jenisnya.
 <td>Muhammad Adha Ridwan</td>
 <td>13523098</td>
 <td>
-  <code>tokens.py</code><br/>
-  <code>main.py</code><br/>
-  Diagram DFA<br/>
-  Laporan (Bab V)
+  <code>parser.py</code><br/>
+  Abstraksi grammar<br/>
+  Laporan (Bab II)
 </td>
 <td>25%</td>
 </tr>
@@ -271,9 +266,9 @@ Program akan menampilkan daftar token yang dikenali beserta jenisnya.
 <td>Farrel Athalla Putra</td>
 <td>13523118</td>
 <td>
-  <code>dfa-rules.txt</code><br/>
-  Diagram DFA<br/>
-  Laporan (Bab II)
+  <code>__str__</code> pada <code>ast.py</code><br/>
+  Abstraksi grammar<br/>
+  Laporan (Bab V)
 </td>
 <td>25%</td>
 </tr>
