@@ -190,8 +190,8 @@ Program akan menampilkan parse tree berdasarkan grammar yang telah didefinisikan
 └── RSP-Tubes-IF2224
     ├── README.md
     ├── doc
-        ├── Laporan-2-RSP.pdf
-    │   └── Laporan-1-RSP.pdf
+    |   ├── Laporan-1-RSP.pdf
+    │   └── Laporan-2-RSP.pdf
     ├── format.bat
     ├── format.sh
     ├── pyproject.toml
