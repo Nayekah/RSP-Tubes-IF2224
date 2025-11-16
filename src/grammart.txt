@@ -1,0 +1,110 @@
+program = program_header block DOT
+
+program_header = KEYWORD(program) IDENTIFIER SEMICOLON
+
+block = declaration_part compound_statement
+
+declaration_part = { const_declaration } { type_declaration } { var_declaration } { subprogram_declaration }
+
+
+const_declaration = KEYWORD(konstanta) IDENTIFIER RELATIONAL_OPERATOR(=) value SEMICOLON { IDENTIFIER RELATIONAL_OPERATOR(=) value SEMICOLON }
+
+type_declaration = KEYWORD(tipe) IDENTIFIER RELATIONAL_OPERATOR(=) type_definition SEMICOLON { IDENTIFIER RELATIONAL_OPERATOR(=) type_definition SEMICOLON }
+
+type_definition = LPARENTHESIS identifier_list RPARENTHESIS
+                | array_type
+                | record_type
+                | range
+
+var_declaration = KEYWORD(variabel) identifier_list COLON type SEMICOLON { identifier_list COLON type SEMICOLON }
+
+identifier_list = IDENTIFIER { COMMA IDENTIFIER }
+
+subprogram_declaration = procedure_declaration | function_declaration
+
+
+procedure_declaration = KEYWORD(prosedur) IDENTIFIER [ formal_parameter_list ] SEMICOLON block SEMICOLON
+
+function_declaration = KEYWORD(fungsi) IDENTIFIER [ formal_parameter_list ] COLON type SEMICOLON block SEMICOLON
+
+formal_parameter_list = LPARENTHESIS parameter_group { SEMICOLON parameter_group } RPARENTHESIS
+
+parameter_group = [ KEYWORD(variabel) ] identifier_list COLON type
+
+
+type = KEYWORD(integer) 
+     | KEYWORD(real) 
+     | KEYWORD(boolean) 
+     | KEYWORD(char)
+     | array_type
+
+record_type = KEYWORD(rekaman) identifier_list COLON type {SEMICOLON identifier_list COLON type}
+
+array_type  = KEYWORD(larik) LBRACKET range RBRACKET KEYWORD(dari) type
+
+range = expression RANGE_OPERATOR expression
+
+
+compound_statement = KEYWORD(mulai) statement_list KEYWORD(selesai)
+
+statement_list = statement { SEMICOLON statement }
+
+statement = [ assignment_statement 
+          | if_statement 
+          | while_statement 
+          | for_statement 
+          | case_statement 
+          | repeat_statement 
+          | procedure_function_call 
+          | compound_statement ]
+
+
+assignment_statement = IDENTIFIER ASSIGN_OPERATOR expression
+
+if_statement = KEYWORD(jika) expression KEYWORD(maka) statement [ KEYWORD(selainitu) statement ]
+
+while_statement = KEYWORD(selama) expression KEYWORD(lakukan) statement
+
+for_statement = KEYWORD(untuk) IDENTIFIER ASSIGN_OPERATOR expression ( KEYWORD(ke) | KEYWORD(turunke) ) expression KEYWORD(lakukan) statement
+
+case_statement = KEYWORD(kasus) expression KEYWORD(dari) value COLON statement SEMICOLON { value COLON statement SEMICOLON } KEYWORD(selesai)
+
+repeat_statement = KEYWORD(ulangi) statement_list KEYWORD(sampai) expression
+
+procedure_function_call = IDENTIFIER LPARENTHESIS [ parameter_list ] RPARENTHESIS
+
+
+parameter_list = expression { COMMA expression }
+
+expression = simple_expression [ relational_operator simple_expression ]
+
+simple_expression = [ ARITHMETIC_OPERATOR(+) | ARITHMETIC_OPERATOR(-) ] term { additive_operator term }
+
+term = factor { multiplicative_operator factor }
+
+factor = IDENTIFIER [ LBRACKET expression RBRACKET ]
+       | INTEGER
+       | REAL
+       | EXP
+       | CHAR_LITERAL
+       | STRING_LITERAL
+       | LPARENTHESIS expression RPARENTHESIS
+       | LOGICAL_OPERATOR(tidak) factor
+       | procedure_function_call
+
+relational_operator = RELATIONAL_OPERATOR(=) 
+                    | RELATIONAL_OPERATOR(<>) 
+                    | RELATIONAL_OPERATOR(<) 
+                    | RELATIONAL_OPERATOR(<=) 
+                    | RELATIONAL_OPERATOR(>) 
+                    | RELATIONAL_OPERATOR(>=)
+
+additive_operator = ARITHMETIC_OPERATOR(+) | ARITHMETIC_OPERATOR(-) | LOGICAL_OPERATOR(atau)
+
+multiplicative_operator = ARITHMETIC_OPERATOR(*) 
+                        | ARITHMETIC_OPERATOR(/) 
+                        | ARITHMETIC_OPERATOR(bagi) 
+                        | ARITHMETIC_OPERATOR(mod) 
+                        | LOGICAL_OPERATOR(dan)
+
+value = INTEGER | REAL | EXP | CHAR_LITERAL | STRING_LITERAL

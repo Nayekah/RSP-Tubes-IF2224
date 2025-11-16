@@ -1,6 +1,7 @@
 import sys
 import os
 from src.lexer import Lexer
+from src.parser import Parser
 
 if len(sys.argv) != 3 or not sys.argv[1].startswith('--'):
     print("Usage:")
@@ -61,5 +62,14 @@ lexer = Lexer(source_code, dfa_rules_file)
 tokens = lexer.tokenize()
 
 # print tokens
+"""
 for token in tokens:
     print(token)
+"""
+
+# initialize parser
+parser = Parser()
+tree = parser.parse(tokens)
+
+# print parse tree
+print(tree)
