@@ -12,7 +12,7 @@ class SyntaxError(Exception):
     def format_message(self) -> str:
         if self.line:
             return f"Syntax error at line {self.line}: {self.message}"
-        return self.message
+        return f"Syntax error: {self.message}"
 
 
 class Parser:
@@ -39,7 +39,7 @@ class Parser:
     def expect(self, type: str, value: str = None) -> Token:
         token = self.current_token()
         if token is None:
-            raise SyntaxError(f"Syntax error: unexpected end of file, expected {type}")
+            raise SyntaxError(f"unexpected end of file, expected {type}")
         if token.type == "UNKNOWN":
             raise SyntaxError(f"unknown token '{token.value}'", token.line)
         if token.type != type:
@@ -59,6 +59,13 @@ class Parser:
                 raise SyntaxError(f"unexpected token {token.type}({token.value}) in {context}", token.line)
             else:
                 raise SyntaxError(f"unexpected end of file in {context}")
+
+    def _error_unexpected(self, context: str):
+        token = self.current_token()
+        if token:
+            raise SyntaxError(f"unexpected token {token.type}({token.value}) in {context}", token.line)
+        else:
+            raise SyntaxError(f"unexpected end of file in {context}")
 
     def parse(self, tokens: List[Token]) -> ASTNode:
         self.tokens = tokens
@@ -234,11 +241,8 @@ class Parser:
             return self._parse_procedure_declaration()
         elif token and token.type == "KEYWORD" and token.value.lower() == "fungsi":
             return self._parse_function_declaration()
-        else:
-            if token:
-                raise SyntaxError(f"unexpected token {token.type}({token.value}) in subprogram declaration", token.line)
-            else:
-                raise SyntaxError("unexpected end of file in subprogram declaration")
+
+        self._error_unexpected("subprogram declaration")
 
 
     def _parse_procedure_declaration(self) -> NonTerminalNode:
@@ -520,10 +524,7 @@ class Parser:
         if token and token.type == "KEYWORD" and token.value.lower() in ["ke", "turunke"]:
             node.add_child(TerminalNode(self.expect("KEYWORD")))
         else:
-            if token:
-                raise SyntaxError(f"unexpected token {token.type}({token.value}), expected KEYWORD(ke) or KEYWORD(turunke)", token.line)
-            else:
-                raise SyntaxError("unexpected end of file, expected KEYWORD(ke) or KEYWORD(turunke)")
+            self._error_unexpected("KEYWORD(ke) or KEYWORD(turunke)")
 
         node.add_child(self._parse_expression())
         node.add_child(TerminalNode(self.expect("KEYWORD", "lakukan")))
@@ -708,11 +709,8 @@ class Parser:
             return TerminalNode(self.expect("ARITHMETIC_OPERATOR"))
         elif token and token.type == "LOGICAL_OPERATOR":
             return TerminalNode(self.expect("LOGICAL_OPERATOR"))
-        else:
-            if token:
-                raise SyntaxError(f"unexpected token {token.type}({token.value}) in additive operator", token.line)
-            else:
-                raise SyntaxError("unexpected end of file in additive operator")
+
+        self._error_unexpected("additive operator")
 
     def _parse_multiplicative_operator(self) -> TerminalNode:
         """
@@ -728,11 +726,8 @@ class Parser:
             return TerminalNode(self.expect("ARITHMETIC_OPERATOR"))
         elif token and token.type == "LOGICAL_OPERATOR":
             return TerminalNode(self.expect("LOGICAL_OPERATOR"))
-        else:
-            if token:
-                raise SyntaxError(f"unexpected token {token.type}({token.value}) in multiplicative operator", token.line)
-            else:
-                raise SyntaxError("unexpected end of file in multiplicative operator")
+
+        self._error_unexpected("multiplicative operator")
 
     def _parse_value(self) -> TerminalNode:
         """ value = INTEGER | REAL | EXP | CHAR_LITERAL | STRING_LITERAL """
@@ -740,8 +735,5 @@ class Parser:
         token = self.current_token()
         if token and token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
             return TerminalNode(self.advance())
-        else:
-            if token:
-                raise SyntaxError(f"unexpected token {token.type}({token.value}) in value", token.line)
-            else:
-                raise SyntaxError("unexpected end of file in value")
+
+        self._error_unexpected("value")
