@@ -4,16 +4,15 @@ from src.ast import ASTNode, TerminalNode, NonTerminalNode
 
 
 class SyntaxError(Exception):
-    def __init__(self, message: str, line: int = None, column: int = None):
+    def __init__(self, message: str, line: int = None):
         self.message = message
         self.line = line
-        self.column = column
         super().__init__(self.format_message())
 
     def format_message(self) -> str:
-        if self.line and self.column:
-            return f"Syntax error at line {self.line}, col {self.column}: {self.message}"
-        return f"Syntax error: {self.message}"
+        if self.line:
+            return f"Syntax error at line {self.line}: {self.message}"
+        return self.message
 
 
 class Parser:
@@ -37,18 +36,18 @@ class Parser:
         self.current += 1
         return token
 
-    def expect(self, type: str, value: str = None) -> Token:
+    def expect(self, token_type: str, value: str = None) -> Token:
         token = self.current_token()
         if token is None:
-            raise SyntaxError(f"Unexpected end of file, expected {type}")
-        if token.type != type:
+            raise SyntaxError(f"unexpected end of file, expected {token_type}")
+        if token.token_type != token_type:
             raise SyntaxError(
-                f"unexpected token {token.type}({token.value}), expected {type}",
-                token.line, token.column)
+                f"unexpected token {token.token_type}({token.value}), expected {token_type}",
+                token.line)
         if value and token.value.lower() != value.lower():
             raise SyntaxError(
-                f"unexpected value '{token.value}', expected '{value}'",
-                token.line, token.column)
+                f"unexpected token {token.token_type}({token.value}), expected {token_type}({value})",
+                token.line)
         return self.advance()
 
     def parse(self) -> ASTNode:
@@ -288,6 +287,10 @@ class Parser:
 
 
     def _parse_type(self) -> NonTerminalNode:
+        # TODO:
+        pass
+
+    def _parse_record_type(self) -> NonTerminalNode:
         # TODO:
         pass
 
