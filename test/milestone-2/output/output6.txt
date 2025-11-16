@@ -1,0 +1,164 @@
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TestRekaman)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <const-declaration>
+    │   │   │   ├── KEYWORD(konstanta)
+    │   │   │   ├── IDENTIFIER(MAKS)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── INTEGER(5)
+    │   │   │   └── SEMICOLON(;)
+    │   │   ├── <type-declaration>
+    │   │   │   ├── KEYWORD(tipe)
+    │   │   │   ├── IDENTIFIER(TLarik)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <array-type>
+    │   │   │   │       ├── KEYWORD(larik)
+    │   │   │   │       ├── LBRACKET([)
+    │   │   │   │       ├── <range>
+    │   │   │   │       │   ├── <expression>
+    │   │   │   │       │   │   └── <simple-expression>
+    │   │   │   │       │   │       └── <term>
+    │   │   │   │       │   │           └── <factor>
+    │   │   │   │       │   │               └── INTEGER(1)
+    │   │   │   │       │   ├── RANGE_OPERATOR(..)
+    │   │   │   │       │   └── <expression>
+    │   │   │   │       │       └── <simple-expression>
+    │   │   │   │       │           └── <term>
+    │   │   │   │       │               └── <factor>
+    │   │   │   │       │                   └── IDENTIFIER(MAKS)
+    │   │   │   │       ├── RBRACKET(])
+    │   │   │   │       ├── KEYWORD(dari)
+    │   │   │   │       └── <type>
+    │   │   │   │           └── KEYWORD(integer)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── IDENTIFIER(TInfo)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <record-type>
+    │   │   │   │       ├── KEYWORD(rekaman)
+    │   │   │   │       ├── <identifier-list>
+    │   │   │   │       │   └── IDENTIFIER(nama)
+    │   │   │   │       ├── COLON(:)
+    │   │   │   │       ├── <type>
+    │   │   │   │       │   └── KEYWORD(char)
+    │   │   │   │       ├── SEMICOLON(;)
+    │   │   │   │       ├── <identifier-list>
+    │   │   │   │       │   └── IDENTIFIER(nilai)
+    │   │   │   │       ├── COLON(:)
+    │   │   │   │       ├── <type>
+    │   │   │   │       │   └── KEYWORD(integer)
+    │   │   │   │       ├── SEMICOLON(;)
+    │   │   │   │       └── KEYWORD(selesai)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(angka)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── IDENTIFIER(TLarik)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(info)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── IDENTIFIER(TInfo)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(i)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(total)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(angka)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           ├── <term>
+    │       │   │           │   └── <factor>
+    │       │   │           │       └── INTEGER(7)
+    │       │   │           ├── ARITHMETIC_OPERATOR(+)
+    │       │   │           ├── <term>
+    │       │   │           │   └── <factor>
+    │       │   │           │       ├── LPARENTHESIS(()
+    │       │   │           │       ├── <expression>
+    │       │   │           │       │   └── <simple-expression>
+    │       │   │           │       │       └── <term>
+    │       │   │           │       │           └── <factor>
+    │       │   │           │       │               ├── LPARENTHESIS(()
+    │       │   │           │       │               ├── <expression>
+    │       │   │           │       │               │   └── <simple-expression>
+    │       │   │           │       │               │       ├── <term>
+    │       │   │           │       │               │       │   └── <factor>
+    │       │   │           │       │               │       │       └── INTEGER(2)
+    │       │   │           │       │               │       ├── ARITHMETIC_OPERATOR(+)
+    │       │   │           │       │               │       └── <term>
+    │       │   │           │       │               │           └── <factor>
+    │       │   │           │       │               │               └── INTEGER(3)
+    │       │   │           │       │               └── RPARENTHESIS())
+    │       │   │           │       └── RPARENTHESIS())
+    │       │   │           ├── ARITHMETIC_OPERATOR(+)
+    │       │   │           ├── <term>
+    │       │   │           │   └── <factor>
+    │       │   │           │       ├── IDENTIFIER(a)
+    │       │   │           │       ├── LBRACKET([)
+    │       │   │           │       ├── <expression>
+    │       │   │           │       │   └── <simple-expression>
+    │       │   │           │       │       └── <term>
+    │       │   │           │       │           ├── <factor>
+    │       │   │           │       │           │   ├── LPARENTHESIS(()
+    │       │   │           │       │           │   ├── <expression>
+    │       │   │           │       │           │   │   └── <simple-expression>
+    │       │   │           │       │           │   │       ├── <term>
+    │       │   │           │       │           │   │       │   └── <factor>
+    │       │   │           │       │           │   │       │       └── INTEGER(5)
+    │       │   │           │       │           │   │       ├── ARITHMETIC_OPERATOR(+)
+    │       │   │           │       │           │   │       └── <term>
+    │       │   │           │       │           │   │           └── <factor>
+    │       │   │           │       │           │   │               └── INTEGER(5)
+    │       │   │           │       │           │   └── RPARENTHESIS())
+    │       │   │           │       │           ├── ARITHMETIC_OPERATOR(*)
+    │       │   │           │       │           └── <factor>
+    │       │   │           │       │               └── INTEGER(7)
+    │       │   │           │       ├── RBRACKET(])
+    │       │   │           │       ├── LBRACKET([)
+    │       │   │           │       ├── <expression>
+    │       │   │           │       │   └── <simple-expression>
+    │       │   │           │       │       └── <term>
+    │       │   │           │       │           └── <factor>
+    │       │   │           │       │               └── IDENTIFIER(a)
+    │       │   │           │       ├── RBRACKET(])
+    │       │   │           │       ├── DOT(.)
+    │       │   │           │       └── IDENTIFIER(info)
+    │       │   │           ├── ARITHMETIC_OPERATOR(+)
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── <procedure-function-call>
+    │       │   │                       ├── IDENTIFIER(todo)
+    │       │   │                       ├── LPARENTHESIS(()
+    │       │   │                       ├── <parameter-list>
+    │       │   │                       │   └── <expression>
+    │       │   │                       │       └── <simple-expression>
+    │       │   │                       │           └── <term>
+    │       │   │                       │               └── <factor>
+    │       │   │                       │                   └── IDENTIFIER(val)
+    │       │   │                       └── RPARENTHESIS())
+    │       │   └── SEMICOLON(;)
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

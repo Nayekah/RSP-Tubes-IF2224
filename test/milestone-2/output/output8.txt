@@ -1,0 +1,215 @@
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(Case)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(nilai)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(hasil)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(grade)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(char)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(nilai)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(2)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <case-statement>
+    │       │   │   ├── KEYWORD(kasus)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── IDENTIFIER(nilai)
+    │       │   │   ├── KEYWORD(dari)
+    │       │   │   ├── INTEGER(1)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(hasil)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── INTEGER(10)
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(2)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(hasil)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── INTEGER(20)
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(3)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(hasil)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── INTEGER(30)
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(4)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(hasil)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── INTEGER(40)
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(5)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(hasil)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── INTEGER(50)
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   └── KEYWORD(selesai)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <procedure-function-call>
+    │       │   │   ├── IDENTIFIER(writeln)
+    │       │   │   ├── LPARENTHESIS(()
+    │       │   │   ├── <parameter-list>
+    │       │   │   │   ├── <expression>
+    │       │   │   │   │   └── <simple-expression>
+    │       │   │   │   │       └── <term>
+    │       │   │   │   │           └── <factor>
+    │       │   │   │   │               └── STRING_LITERAL('Hasil: ')
+    │       │   │   │   ├── COMMA(,)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── IDENTIFIER(hasil)
+    │       │   │   └── RPARENTHESIS())
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(nilai)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(85)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <case-statement>
+    │       │   │   ├── KEYWORD(kasus)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── IDENTIFIER(nilai)
+    │       │   │   ├── KEYWORD(dari)
+    │       │   │   ├── INTEGER(90)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(grade)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── CHAR_LITERAL('A')
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(85)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(grade)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── CHAR_LITERAL('B')
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(80)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(grade)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── CHAR_LITERAL('C')
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(75)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(grade)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── CHAR_LITERAL('D')
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   ├── INTEGER(70)
+    │       │   │   ├── COLON(:)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(grade)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── CHAR_LITERAL('E')
+    │       │   │   ├── SEMICOLON(;)
+    │       │   │   └── KEYWORD(selesai)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <procedure-function-call>
+    │       │   │   ├── IDENTIFIER(writeln)
+    │       │   │   ├── LPARENTHESIS(()
+    │       │   │   ├── <parameter-list>
+    │       │   │   │   ├── <expression>
+    │       │   │   │   │   └── <simple-expression>
+    │       │   │   │   │       └── <term>
+    │       │   │   │   │           └── <factor>
+    │       │   │   │   │               └── STRING_LITERAL('Grade: ')
+    │       │   │   │   ├── COMMA(,)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── IDENTIFIER(grade)
+    │       │   │   └── RPARENTHESIS())
+    │       │   └── SEMICOLON(;)
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

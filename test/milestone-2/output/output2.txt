@@ -1,0 +1,346 @@
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(Math)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   ├── IDENTIFIER(x)
+    │   │       │   ├── COMMA(,)
+    │   │       │   ├── IDENTIFIER(y)
+    │   │       │   ├── COMMA(,)
+    │   │       │   └── IDENTIFIER(z)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(result)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(real)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(flag)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(boolean)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(ch)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(char)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(arr)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── <array-type>
+    │   │       │       ├── KEYWORD(larik)
+    │   │       │       ├── LBRACKET([)
+    │   │       │       ├── <range>
+    │   │       │       │   ├── <expression>
+    │   │       │       │   │   └── <simple-expression>
+    │   │       │       │   │       └── <term>
+    │   │       │       │   │           └── <factor>
+    │   │       │       │   │               └── INTEGER(1)
+    │   │       │       │   ├── RANGE_OPERATOR(..)
+    │   │       │       │   └── <expression>
+    │   │       │       │       └── <simple-expression>
+    │   │       │       │           └── <term>
+    │   │       │       │               └── <factor>
+    │   │       │       │                   └── INTEGER(10)
+    │   │       │       ├── RBRACKET(])
+    │   │       │       ├── KEYWORD(dari)
+    │   │       │       └── <type>
+    │   │       │           └── KEYWORD(integer)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(x)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(10)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(y)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(20)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(z)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           ├── <term>
+    │       │   │           │   └── <factor>
+    │       │   │           │       └── IDENTIFIER(x)
+    │       │   │           ├── ARITHMETIC_OPERATOR(+)
+    │       │   │           ├── <term>
+    │       │   │           │   ├── <factor>
+    │       │   │           │   │   └── IDENTIFIER(y)
+    │       │   │           │   ├── ARITHMETIC_OPERATOR(*)
+    │       │   │           │   └── <factor>
+    │       │   │           │       └── INTEGER(2)
+    │       │   │           ├── ARITHMETIC_OPERATOR(-)
+    │       │   │           └── <term>
+    │       │   │               ├── <factor>
+    │       │   │               │   └── INTEGER(5)
+    │       │   │               ├── ARITHMETIC_OPERATOR(bagi)
+    │       │   │               ├── <factor>
+    │       │   │               │   └── INTEGER(2)
+    │       │   │               ├── ARITHMETIC_OPERATOR(mod)
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(3)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <if-statement>
+    │       │   │   ├── KEYWORD(jika)
+    │       │   │   ├── <expression>
+    │       │   │   │   ├── <simple-expression>
+    │       │   │   │   │   └── <term>
+    │       │   │   │   │       └── <factor>
+    │       │   │   │   │           └── IDENTIFIER(x)
+    │       │   │   │   ├── RELATIONAL_OPERATOR(>)
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── IDENTIFIER(y)
+    │       │   │   ├── KEYWORD(maka)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(result)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── REAL(3.14159)
+    │       │   │   ├── KEYWORD(selainitu)
+    │       │   │   └── <if-statement>
+    │       │   │       ├── KEYWORD(jika)
+    │       │   │       ├── <expression>
+    │       │   │       │   ├── <simple-expression>
+    │       │   │       │   │   └── <term>
+    │       │   │       │   │       └── <factor>
+    │       │   │       │   │           └── IDENTIFIER(x)
+    │       │   │       │   ├── RELATIONAL_OPERATOR(<)
+    │       │   │       │   └── <simple-expression>
+    │       │   │       │       └── <term>
+    │       │   │       │           └── <factor>
+    │       │   │       │               └── IDENTIFIER(y)
+    │       │   │       ├── KEYWORD(maka)
+    │       │   │       ├── <assignment-statement>
+    │       │   │       │   ├── IDENTIFIER(result)
+    │       │   │       │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │       │   └── <expression>
+    │       │   │       │       └── <simple-expression>
+    │       │   │       │           └── <term>
+    │       │   │       │               └── <factor>
+    │       │   │       │                   └── REAL(2.71828)
+    │       │   │       ├── KEYWORD(selainitu)
+    │       │   │       └── <if-statement>
+    │       │   │           ├── KEYWORD(jika)
+    │       │   │           ├── <expression>
+    │       │   │           │   ├── <simple-expression>
+    │       │   │           │   │   └── <term>
+    │       │   │           │   │       └── <factor>
+    │       │   │           │   │           └── IDENTIFIER(x)
+    │       │   │           │   ├── RELATIONAL_OPERATOR(<>)
+    │       │   │           │   └── <simple-expression>
+    │       │   │           │       └── <term>
+    │       │   │           │           └── <factor>
+    │       │   │           │               └── IDENTIFIER(y)
+    │       │   │           ├── KEYWORD(maka)
+    │       │   │           ├── <assignment-statement>
+    │       │   │           │   ├── IDENTIFIER(result)
+    │       │   │           │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │           │   └── <expression>
+    │       │   │           │       └── <simple-expression>
+    │       │   │           │           └── <term>
+    │       │   │           │               └── <factor>
+    │       │   │           │                   └── REAL(1.41421)
+    │       │   │           ├── KEYWORD(selainitu)
+    │       │   │           └── <if-statement>
+    │       │   │               ├── KEYWORD(jika)
+    │       │   │               ├── <expression>
+    │       │   │               │   ├── <simple-expression>
+    │       │   │               │   │   └── <term>
+    │       │   │               │   │       └── <factor>
+    │       │   │               │   │           └── IDENTIFIER(x)
+    │       │   │               │   ├── RELATIONAL_OPERATOR(>=)
+    │       │   │               │   └── <simple-expression>
+    │       │   │               │       └── <term>
+    │       │   │               │           └── <factor>
+    │       │   │               │               └── IDENTIFIER(y)
+    │       │   │               ├── KEYWORD(maka)
+    │       │   │               ├── <assignment-statement>
+    │       │   │               │   ├── IDENTIFIER(result)
+    │       │   │               │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │               │   └── <expression>
+    │       │   │               │       └── <simple-expression>
+    │       │   │               │           └── <term>
+    │       │   │               │               └── <factor>
+    │       │   │               │                   └── REAL(0.0)
+    │       │   │               ├── KEYWORD(selainitu)
+    │       │   │               └── <if-statement>
+    │       │   │                   ├── KEYWORD(jika)
+    │       │   │                   ├── <expression>
+    │       │   │                   │   ├── <simple-expression>
+    │       │   │                   │   │   └── <term>
+    │       │   │                   │   │       └── <factor>
+    │       │   │                   │   │           └── IDENTIFIER(x)
+    │       │   │                   │   ├── RELATIONAL_OPERATOR(<=)
+    │       │   │                   │   └── <simple-expression>
+    │       │   │                   │       └── <term>
+    │       │   │                   │           └── <factor>
+    │       │   │                   │               └── IDENTIFIER(y)
+    │       │   │                   ├── KEYWORD(maka)
+    │       │   │                   └── <assignment-statement>
+    │       │   │                       ├── IDENTIFIER(result)
+    │       │   │                       ├── ASSIGN_OPERATOR(:=)
+    │       │   │                       └── <expression>
+    │       │   │                           └── <simple-expression>
+    │       │   │                               ├── ARITHMETIC_OPERATOR(-)
+    │       │   │                               └── <term>
+    │       │   │                                   └── <factor>
+    │       │   │                                       └── REAL(1.0)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(flag)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           ├── <term>
+    │       │   │           │   ├── <factor>
+    │       │   │           │   │   ├── LPARENTHESIS(()
+    │       │   │           │   │   ├── <expression>
+    │       │   │           │   │   │   ├── <simple-expression>
+    │       │   │           │   │   │   │   └── <term>
+    │       │   │           │   │   │   │       └── <factor>
+    │       │   │           │   │   │   │           └── IDENTIFIER(x)
+    │       │   │           │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │       │   │           │   │   │   └── <simple-expression>
+    │       │   │           │   │   │       └── <term>
+    │       │   │           │   │   │           └── <factor>
+    │       │   │           │   │   │               └── IDENTIFIER(y)
+    │       │   │           │   │   └── RPARENTHESIS())
+    │       │   │           │   ├── LOGICAL_OPERATOR(dan)
+    │       │   │           │   └── <factor>
+    │       │   │           │       ├── LPARENTHESIS(()
+    │       │   │           │       ├── <expression>
+    │       │   │           │       │   ├── <simple-expression>
+    │       │   │           │       │   │   └── <term>
+    │       │   │           │       │   │       └── <factor>
+    │       │   │           │       │   │           └── IDENTIFIER(y)
+    │       │   │           │       │   ├── RELATIONAL_OPERATOR(=)
+    │       │   │           │       │   └── <simple-expression>
+    │       │   │           │       │       └── <term>
+    │       │   │           │       │           └── <factor>
+    │       │   │           │       │               └── IDENTIFIER(z)
+    │       │   │           │       └── RPARENTHESIS())
+    │       │   │           ├── LOGICAL_OPERATOR(atau)
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   ├── LOGICAL_OPERATOR(tidak)
+    │       │   │                   └── <factor>
+    │       │   │                       ├── LPARENTHESIS(()
+    │       │   │                       ├── <expression>
+    │       │   │                       │   ├── <simple-expression>
+    │       │   │                       │   │   └── <term>
+    │       │   │                       │   │       └── <factor>
+    │       │   │                       │   │           └── IDENTIFIER(x)
+    │       │   │                       │   ├── RELATIONAL_OPERATOR(<>)
+    │       │   │                       │   └── <simple-expression>
+    │       │   │                       │       └── <term>
+    │       │   │                       │           └── <factor>
+    │       │   │                       │               └── IDENTIFIER(z)
+    │       │   │                       └── RPARENTHESIS())
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(ch)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── CHAR_LITERAL('A')
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <for-statement>
+    │       │   │   ├── KEYWORD(untuk)
+    │       │   │   ├── IDENTIFIER(x)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(1)
+    │       │   │   ├── KEYWORD(ke)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(10)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <procedure-function-call>
+    │       │   │       ├── IDENTIFIER(writeln)
+    │       │   │       ├── LPARENTHESIS(()
+    │       │   │       ├── <parameter-list>
+    │       │   │       │   ├── <expression>
+    │       │   │       │   │   └── <simple-expression>
+    │       │   │       │   │       └── <term>
+    │       │   │       │   │           └── <factor>
+    │       │   │       │   │               └── STRING_LITERAL('Count: ')
+    │       │   │       │   ├── COMMA(,)
+    │       │   │       │   └── <expression>
+    │       │   │       │       └── <simple-expression>
+    │       │   │       │           └── <term>
+    │       │   │       │               └── <factor>
+    │       │   │       │                   └── IDENTIFIER(x)
+    │       │   │       └── RPARENTHESIS())
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <while-statement>
+    │       │   │   ├── KEYWORD(selama)
+    │       │   │   ├── <expression>
+    │       │   │   │   ├── <simple-expression>
+    │       │   │   │   │   └── <term>
+    │       │   │   │   │       └── <factor>
+    │       │   │   │   │           └── IDENTIFIER(x)
+    │       │   │   │   ├── RELATIONAL_OPERATOR(>)
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(0)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <compound-statement>
+    │       │   │       ├── KEYWORD(mulai)
+    │       │   │       ├── <statement-list>
+    │       │   │       │   ├── <assignment-statement>
+    │       │   │       │   │   ├── IDENTIFIER(x)
+    │       │   │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │       │   │   └── <expression>
+    │       │   │       │   │       └── <simple-expression>
+    │       │   │       │   │           ├── <term>
+    │       │   │       │   │           │   └── <factor>
+    │       │   │       │   │           │       └── IDENTIFIER(x)
+    │       │   │       │   │           ├── ARITHMETIC_OPERATOR(-)
+    │       │   │       │   │           └── <term>
+    │       │   │       │   │               └── <factor>
+    │       │   │       │   │                   └── INTEGER(1)
+    │       │   │       │   └── SEMICOLON(;)
+    │       │   │       └── KEYWORD(selesai)
+    │       │   └── SEMICOLON(;)
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

@@ -1,0 +1,32 @@
+
+RSP-Tubes-IF2224 main ? ✗ uv run -m src.main --milestone-2 10.pas > test/milestone-2/output/output10.txt
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/main.py", line 72, in <module>
+    tree = parser.parse(tokens)
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 73, in parse
+    return self._parse_program()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 81, in _parse_program
+    node.add_child(self._parse_block())
+                   ~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 101, in _parse_block
+    node.add_child(self._parse_compound_statement())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 393, in _parse_compound_statement
+    node.add_child(self._parse_statement_list())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 410, in _parse_statement_list
+    statement = self._parse_statement()
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 440, in _parse_statement
+    return self._parse_while_statement()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 509, in _parse_while_statement
+    node.add_child(TerminalNode(self.expect("KEYWORD", "lakukan")))
+                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 50, in expect
+    raise SyntaxError(
+        f"unexpected token {token.type}({token.value}), expected {type}({value})",
+        token.line)
+src.parser.SyntaxError: Syntax error at line 9: unexpected token KEYWORD(rekaman), expected KEYWORD(lakukan)

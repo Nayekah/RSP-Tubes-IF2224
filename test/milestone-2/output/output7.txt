@@ -1,0 +1,213 @@
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TestArrayMultidimensional)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <const-declaration>
+    │   │   │   ├── KEYWORD(konstanta)
+    │   │   │   ├── IDENTIFIER(BARIS)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── INTEGER(3)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── IDENTIFIER(KOLOM)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── INTEGER(3)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(matrix)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── <array-type>
+    │   │       │       ├── KEYWORD(larik)
+    │   │       │       ├── LBRACKET([)
+    │   │       │       ├── <range>
+    │   │       │       │   ├── <expression>
+    │   │       │       │   │   └── <simple-expression>
+    │   │       │       │   │       └── <term>
+    │   │       │       │   │           └── <factor>
+    │   │       │       │   │               └── INTEGER(1)
+    │   │       │       │   ├── RANGE_OPERATOR(..)
+    │   │       │       │   └── <expression>
+    │   │       │       │       └── <simple-expression>
+    │   │       │       │           └── <term>
+    │   │       │       │               └── <factor>
+    │   │       │       │                   └── IDENTIFIER(BARIS)
+    │   │       │       ├── RBRACKET(])
+    │   │       │       ├── KEYWORD(dari)
+    │   │       │       └── <type>
+    │   │       │           └── <array-type>
+    │   │       │               ├── KEYWORD(larik)
+    │   │       │               ├── LBRACKET([)
+    │   │       │               ├── <range>
+    │   │       │               │   ├── <expression>
+    │   │       │               │   │   └── <simple-expression>
+    │   │       │               │   │       └── <term>
+    │   │       │               │   │           └── <factor>
+    │   │       │               │   │               └── INTEGER(1)
+    │   │       │               │   ├── RANGE_OPERATOR(..)
+    │   │       │               │   └── <expression>
+    │   │       │               │       └── <simple-expression>
+    │   │       │               │           └── <term>
+    │   │       │               │               └── <factor>
+    │   │       │               │                   └── IDENTIFIER(KOLOM)
+    │   │       │               ├── RBRACKET(])
+    │   │       │               ├── KEYWORD(dari)
+    │   │       │               └── <type>
+    │   │       │                   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   ├── IDENTIFIER(i)
+    │   │       │   ├── COMMA(,)
+    │   │       │   └── IDENTIFIER(j)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(sum)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <for-statement>
+    │       │   │   ├── KEYWORD(untuk)
+    │       │   │   ├── IDENTIFIER(i)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(1)
+    │       │   │   ├── KEYWORD(ke)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── IDENTIFIER(BARIS)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <compound-statement>
+    │       │   │       ├── KEYWORD(mulai)
+    │       │   │       ├── <statement-list>
+    │       │   │       │   ├── <for-statement>
+    │       │   │       │   │   ├── KEYWORD(untuk)
+    │       │   │       │   │   ├── IDENTIFIER(j)
+    │       │   │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │       │   │   ├── <expression>
+    │       │   │       │   │   │   └── <simple-expression>
+    │       │   │       │   │   │       └── <term>
+    │       │   │       │   │   │           └── <factor>
+    │       │   │       │   │   │               └── INTEGER(1)
+    │       │   │       │   │   ├── KEYWORD(ke)
+    │       │   │       │   │   ├── <expression>
+    │       │   │       │   │   │   └── <simple-expression>
+    │       │   │       │   │   │       └── <term>
+    │       │   │       │   │   │           └── <factor>
+    │       │   │       │   │   │               └── IDENTIFIER(KOLOM)
+    │       │   │       │   │   ├── KEYWORD(lakukan)
+    │       │   │       │   │   └── <assignment-statement>
+    │       │   │       │   │       ├── IDENTIFIER(matrix)
+    │       │   │       │   │       ├── LBRACKET([)
+    │       │   │       │   │       ├── <expression>
+    │       │   │       │   │       │   └── <simple-expression>
+    │       │   │       │   │       │       └── <term>
+    │       │   │       │   │       │           └── <factor>
+    │       │   │       │   │       │               └── IDENTIFIER(i)
+    │       │   │       │   │       ├── RBRACKET(])
+    │       │   │       │   │       ├── LBRACKET([)
+    │       │   │       │   │       ├── <expression>
+    │       │   │       │   │       │   └── <simple-expression>
+    │       │   │       │   │       │       └── <term>
+    │       │   │       │   │       │           └── <factor>
+    │       │   │       │   │       │               └── IDENTIFIER(j)
+    │       │   │       │   │       ├── RBRACKET(])
+    │       │   │       │   │       ├── ASSIGN_OPERATOR(:=)
+    │       │   │       │   │       └── <expression>
+    │       │   │       │   │           └── <simple-expression>
+    │       │   │       │   │               └── <term>
+    │       │   │       │   │                   ├── <factor>
+    │       │   │       │   │                   │   └── IDENTIFIER(i)
+    │       │   │       │   │                   ├── ARITHMETIC_OPERATOR(*)
+    │       │   │       │   │                   └── <factor>
+    │       │   │       │   │                       └── IDENTIFIER(j)
+    │       │   │       │   └── SEMICOLON(;)
+    │       │   │       └── KEYWORD(selesai)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(sum)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(0)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <for-statement>
+    │       │   │   ├── KEYWORD(untuk)
+    │       │   │   ├── IDENTIFIER(i)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(1)
+    │       │   │   ├── KEYWORD(ke)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── IDENTIFIER(BARIS)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <assignment-statement>
+    │       │   │       ├── IDENTIFIER(sum)
+    │       │   │       ├── ASSIGN_OPERATOR(:=)
+    │       │   │       └── <expression>
+    │       │   │           └── <simple-expression>
+    │       │   │               ├── <term>
+    │       │   │               │   └── <factor>
+    │       │   │               │       └── IDENTIFIER(sum)
+    │       │   │               ├── ARITHMETIC_OPERATOR(+)
+    │       │   │               └── <term>
+    │       │   │                   └── <factor>
+    │       │   │                       ├── IDENTIFIER(matrix)
+    │       │   │                       ├── LBRACKET([)
+    │       │   │                       ├── <expression>
+    │       │   │                       │   └── <simple-expression>
+    │       │   │                       │       └── <term>
+    │       │   │                       │           └── <factor>
+    │       │   │                       │               └── IDENTIFIER(i)
+    │       │   │                       ├── RBRACKET(])
+    │       │   │                       ├── LBRACKET([)
+    │       │   │                       ├── <expression>
+    │       │   │                       │   └── <simple-expression>
+    │       │   │                       │       └── <term>
+    │       │   │                       │           └── <factor>
+    │       │   │                       │               └── IDENTIFIER(i)
+    │       │   │                       └── RBRACKET(])
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <procedure-function-call>
+    │       │   │   ├── IDENTIFIER(writeln)
+    │       │   │   ├── LPARENTHESIS(()
+    │       │   │   ├── <parameter-list>
+    │       │   │   │   ├── <expression>
+    │       │   │   │   │   └── <simple-expression>
+    │       │   │   │   │       └── <term>
+    │       │   │   │   │           └── <factor>
+    │       │   │   │   │               └── STRING_LITERAL('Sum diagonal: ')
+    │       │   │   │   ├── COMMA(,)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── IDENTIFIER(sum)
+    │       │   │   └── RPARENTHESIS())
+    │       │   └── SEMICOLON(;)
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

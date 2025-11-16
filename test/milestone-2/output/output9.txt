@@ -1,0 +1,26 @@
+RSP-Tubes-IF2224 main ? ❯ uv run -m src.main --milestone-2 9.pas > test/milestone-2/output/output9.txt
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/main.py", line 72, in <module>
+    tree = parser.parse(tokens)
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 73, in parse
+    return self._parse_program()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 81, in _parse_program
+    node.add_child(self._parse_block())
+                   ~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 100, in _parse_block
+    node.add_child(self._parse_declaration_part())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 120, in _parse_declaration_part
+    node.add_child(self._parse_var_declaration())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 207, in _parse_var_declaration
+    node.add_child(TerminalNode(self.expect("SEMICOLON")))
+                                ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/rid1/Documents/Kuliah/Senester5/TBFO/RSP-Tubes-IF2224/src/parser.py", line 46, in expect
+    raise SyntaxError(
+        f"unexpected token {token.type}({token.value}), expected {type}",
+        token.line)
+src.parser.SyntaxError: Syntax error at line 5: unexpected token IDENTIFIER(z), expected SEMICOLON

@@ -1,0 +1,248 @@
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(Multis)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <const-declaration>
+    │   │   │   ├── KEYWORD(konstanta)
+    │   │   │   ├── IDENTIFIER(MAX)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── INTEGER(100)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── IDENTIFIER(PI)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── REAL(3.14159)
+    │   │   │   └── SEMICOLON(;)
+    │   │   ├── <type-declaration>
+    │   │   │   ├── KEYWORD(tipe)
+    │   │   │   ├── IDENTIFIER(Range)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <range>
+    │   │   │   │       ├── <expression>
+    │   │   │   │       │   └── <simple-expression>
+    │   │   │   │       │       └── <term>
+    │   │   │   │       │           └── <factor>
+    │   │   │   │       │               └── INTEGER(1)
+    │   │   │   │       ├── RANGE_OPERATOR(..)
+    │   │   │   │       └── <expression>
+    │   │   │   │           └── <simple-expression>
+    │   │   │   │               └── <term>
+    │   │   │   │                   └── <factor>
+    │   │   │   │                       └── INTEGER(100)
+    │   │   │   └── SEMICOLON(;)
+    │   │   ├── <var-declaration>
+    │   │   │   ├── KEYWORD(variabel)
+    │   │   │   ├── <identifier-list>
+    │   │   │   │   ├── IDENTIFIER(num1)
+    │   │   │   │   ├── COMMA(,)
+    │   │   │   │   └── IDENTIFIER(num2)
+    │   │   │   ├── COLON(:)
+    │   │   │   ├── <type>
+    │   │   │   │   └── KEYWORD(integer)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── <identifier-list>
+    │   │   │   │   └── IDENTIFIER(real_num)
+    │   │   │   ├── COLON(:)
+    │   │   │   ├── <type>
+    │   │   │   │   └── KEYWORD(real)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── <identifier-list>
+    │   │   │   │   ├── IDENTIFIER(str1)
+    │   │   │   │   ├── COMMA(,)
+    │   │   │   │   └── IDENTIFIER(str2)
+    │   │   │   ├── COLON(:)
+    │   │   │   ├── <type>
+    │   │   │   │   └── IDENTIFIER(string)
+    │   │   │   └── SEMICOLON(;)
+    │   │   ├── <procedure-declaration>
+    │   │   │   ├── KEYWORD(prosedur)
+    │   │   │   ├── IDENTIFIER(TestProc)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── <block>
+    │   │   │   │   ├── <declaration-part>
+    │   │   │   │   └── <compound-statement>
+    │   │   │   │       ├── KEYWORD(mulai)
+    │   │   │   │       ├── <statement-list>
+    │   │   │   │       │   ├── <procedure-function-call>
+    │   │   │   │       │   │   ├── IDENTIFIER(writeln)
+    │   │   │   │       │   │   ├── LPARENTHESIS(()
+    │   │   │   │       │   │   ├── <parameter-list>
+    │   │   │   │       │   │   │   └── <expression>
+    │   │   │   │       │   │   │       └── <simple-expression>
+    │   │   │   │       │   │   │           └── <term>
+    │   │   │   │       │   │   │               └── <factor>
+    │   │   │   │       │   │   │                   └── STRING_LITERAL('Testing procedure')
+    │   │   │   │       │   │   └── RPARENTHESIS())
+    │   │   │   │       │   └── SEMICOLON(;)
+    │   │   │   │       └── KEYWORD(selesai)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <function-declaration>
+    │   │       ├── KEYWORD(fungsi)
+    │   │       ├── IDENTIFIER(Add)
+    │   │       ├── <formal-parameter-list>
+    │   │       │   ├── LPARENTHESIS(()
+    │   │       │   ├── <parameter-group>
+    │   │       │   │   ├── <identifier-list>
+    │   │       │   │   │   ├── IDENTIFIER(a)
+    │   │       │   │   │   ├── COMMA(,)
+    │   │       │   │   │   └── IDENTIFIER(b)
+    │   │       │   │   ├── COLON(:)
+    │   │       │   │   └── <type>
+    │   │       │   │       └── KEYWORD(integer)
+    │   │       │   └── RPARENTHESIS())
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <block>
+    │   │       │   ├── <declaration-part>
+    │   │       │   └── <compound-statement>
+    │   │       │       ├── KEYWORD(mulai)
+    │   │       │       ├── <statement-list>
+    │   │       │       │   ├── <assignment-statement>
+    │   │       │       │   │   ├── IDENTIFIER(Add)
+    │   │       │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │   │       │       │   │   └── <expression>
+    │   │       │       │   │       └── <simple-expression>
+    │   │       │       │   │           ├── <term>
+    │   │       │       │   │           │   └── <factor>
+    │   │       │       │   │           │       └── IDENTIFIER(a)
+    │   │       │       │   │           ├── ARITHMETIC_OPERATOR(+)
+    │   │       │       │   │           └── <term>
+    │   │       │       │   │               └── <factor>
+    │   │       │       │   │                   └── IDENTIFIER(b)
+    │   │       │       │   └── SEMICOLON(;)
+    │   │       │       └── KEYWORD(selesai)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(num1)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(42)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(num2)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── INTEGER(0)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(real_num)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── REAL(123.456)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(str1)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── STRING_LITERAL('Hello, World!')
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(str2)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── CHAR_LITERAL('x')
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <if-statement>
+    │       │   │   ├── KEYWORD(jika)
+    │       │   │   ├── <expression>
+    │       │   │   │   ├── <simple-expression>
+    │       │   │   │   │   └── <term>
+    │       │   │   │   │       └── <factor>
+    │       │   │   │   │           └── IDENTIFIER(num1)
+    │       │   │   │   ├── RELATIONAL_OPERATOR(>=)
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── IDENTIFIER(num2)
+    │       │   │   ├── KEYWORD(maka)
+    │       │   │   └── <procedure-function-call>
+    │       │   │       ├── IDENTIFIER(writeln)
+    │       │   │       ├── LPARENTHESIS(()
+    │       │   │       ├── <parameter-list>
+    │       │   │       │   └── <expression>
+    │       │   │       │       └── <simple-expression>
+    │       │   │       │           └── <term>
+    │       │   │       │               └── <factor>
+    │       │   │       │                   └── STRING_LITERAL('Greater or equal')
+    │       │   │       └── RPARENTHESIS())
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <for-statement>
+    │       │   │   ├── KEYWORD(untuk)
+    │       │   │   ├── IDENTIFIER(num1)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(1)
+    │       │   │   ├── KEYWORD(ke)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(10)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <procedure-function-call>
+    │       │   │       ├── IDENTIFIER(writeln)
+    │       │   │       ├── LPARENTHESIS(()
+    │       │   │       ├── <parameter-list>
+    │       │   │       │   └── <expression>
+    │       │   │       │       └── <simple-expression>
+    │       │   │       │           └── <term>
+    │       │   │       │               └── <factor>
+    │       │   │       │                   └── IDENTIFIER(num1)
+    │       │   │       └── RPARENTHESIS())
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <for-statement>
+    │       │   │   ├── KEYWORD(untuk)
+    │       │   │   ├── IDENTIFIER(num1)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(10)
+    │       │   │   ├── KEYWORD(turunke)
+    │       │   │   ├── <expression>
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(1)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <procedure-function-call>
+    │       │   │       ├── IDENTIFIER(writeln)
+    │       │   │       ├── LPARENTHESIS(()
+    │       │   │       ├── <parameter-list>
+    │       │   │       │   └── <expression>
+    │       │   │       │       └── <simple-expression>
+    │       │   │       │           └── <term>
+    │       │   │       │               └── <factor>
+    │       │   │       │                   └── IDENTIFIER(num1)
+    │       │   │       └── RPARENTHESIS())
+    │       │   └── SEMICOLON(;)
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

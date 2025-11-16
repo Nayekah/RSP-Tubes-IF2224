@@ -1,0 +1,66 @@
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(P)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(x)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(real)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement>
+    │       │   │   ├── IDENTIFIER(x)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression>
+    │       │   │       └── <simple-expression>
+    │       │   │           ├── ARITHMETIC_OPERATOR(-)
+    │       │   │           └── <term>
+    │       │   │               └── <factor>
+    │       │   │                   └── EXP(10.5e+2)
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <if-statement>
+    │       │   │   ├── KEYWORD(jika)
+    │       │   │   ├── <expression>
+    │       │   │   │   ├── <simple-expression>
+    │       │   │   │   │   └── <term>
+    │       │   │   │   │       └── <factor>
+    │       │   │   │   │           └── IDENTIFIER(x)
+    │       │   │   │   ├── RELATIONAL_OPERATOR(>=)
+    │       │   │   │   └── <simple-expression>
+    │       │   │   │       └── <term>
+    │       │   │   │           └── <factor>
+    │       │   │   │               └── INTEGER(0)
+    │       │   │   ├── KEYWORD(maka)
+    │       │   │   ├── <assignment-statement>
+    │       │   │   │   ├── IDENTIFIER(x)
+    │       │   │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   │   └── <expression>
+    │       │   │   │       └── <simple-expression>
+    │       │   │   │           ├── <term>
+    │       │   │   │           │   └── <factor>
+    │       │   │   │           │       └── IDENTIFIER(x)
+    │       │   │   │           ├── ARITHMETIC_OPERATOR(-)
+    │       │   │   │           └── <term>
+    │       │   │   │               └── <factor>
+    │       │   │   │                   └── INTEGER(1)
+    │       │   │   ├── KEYWORD(selainitu)
+    │       │   │   └── <assignment-statement>
+    │       │   │       ├── IDENTIFIER(x)
+    │       │   │       ├── ASSIGN_OPERATOR(:=)
+    │       │   │       └── <expression>
+    │       │   │           └── <simple-expression>
+    │       │   │               └── <term>
+    │       │   │                   └── <factor>
+    │       │   │                       └── INTEGER(0)
+    │       │   └── SEMICOLON(;)
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+
