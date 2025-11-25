@@ -462,28 +462,27 @@ class Parser:
             return None
 
     def _parse_assignment_statement(self) -> NonTerminalNode:
-        """assignment_statement = IDENTIFIER { LBRACKET expression RBRACKET } { DOT IDENTIFIER } ASSIGN_OPERATOR expression"""
-
+        """assignment_statement = IDENTIFIER { LBRACKET expression RBRACKET | DOT IDENTIFIER } ASSIGN_OPERATOR expression"""
+        
         node = NonTerminalNode("assignment-statement")
         node.add_child(TerminalNode(self.expect("IDENTIFIER")))
 
         token = self.current_token()
-        while token and token.type == "LBRACKET":
-            node.add_child(TerminalNode(self.expect("LBRACKET")))
-            node.add_child(self._parse_expression())
-            node.add_child(TerminalNode(self.expect("RBRACKET")))
-            token = self.current_token()
-
-        while token and token.type == "DOT":
-            node.add_child(TerminalNode(self.expect("DOT")))
-            node.add_child(TerminalNode(self.expect("IDENTIFIER")))
+        while token and token.type in ["LBRACKET", "DOT"]:
+            if token.type == "LBRACKET":
+                node.add_child(TerminalNode(self.expect("LBRACKET")))
+                node.add_child(self._parse_expression())
+                node.add_child(TerminalNode(self.expect("RBRACKET")))
+            elif token.type == "DOT":
+                node.add_child(TerminalNode(self.expect("DOT")))
+                node.add_child(TerminalNode(self.expect("IDENTIFIER")))
             token = self.current_token()
 
         node.add_child(TerminalNode(self.expect("ASSIGN_OPERATOR")))
         node.add_child(self._parse_expression())
 
         return node
-
+    
     def _parse_if_statement(self) -> NonTerminalNode:
         """if_statement = KEYWORD(jika) expression KEYWORD(maka) statement [ KEYWORD(selainitu) statement ]"""
 
@@ -661,6 +660,10 @@ class Parser:
 
         if token and token.type in ["INTEGER", "REAL", "EXP", "CHAR_LITERAL", "STRING_LITERAL"]:
             node.add_child(TerminalNode(self.advance()))
+            
+        elif token and token.type == "KEYWORD" and token.value.lower() in ["true", "false"]:
+             node.add_child(TerminalNode(self.advance()))
+             
         elif token and token.type == "IDENTIFIER":
             next_token = self.peek()
             if next_token and next_token.type == "LPARENTHESIS":
@@ -669,25 +672,28 @@ class Parser:
                 node.add_child(TerminalNode(self.expect("IDENTIFIER")))
 
                 token = self.current_token()
-                while token and token.type == "LBRACKET":
-                    node.add_child(TerminalNode(self.expect("LBRACKET")))
-                    node.add_child(self._parse_expression())
-                    node.add_child(TerminalNode(self.expect("RBRACKET")))
+                while token and token.type in ["LBRACKET", "DOT"]:
+                    if token.type == "LBRACKET":
+                        node.add_child(TerminalNode(self.expect("LBRACKET")))
+                        node.add_child(self._parse_expression())
+                        node.add_child(TerminalNode(self.expect("RBRACKET")))
+                    elif token.type == "DOT":
+                        node.add_child(TerminalNode(self.expect("DOT")))
+                        node.add_child(TerminalNode(self.expect("IDENTIFIER")))
                     token = self.current_token()
 
-                while token and token.type == "DOT":
-                    node.add_child(TerminalNode(self.expect("DOT")))
-                    node.add_child(TerminalNode(self.expect("IDENTIFIER")))
-                    token = self.current_token()
         elif token and token.type == "LPARENTHESIS":
             node.add_child(TerminalNode(self.expect("LPARENTHESIS")))
             node.add_child(self._parse_expression())
             node.add_child(TerminalNode(self.expect("RPARENTHESIS")))
+            
         elif token and token.type == "LOGICAL_OPERATOR" and token.value.lower() == "tidak":
             node.add_child(TerminalNode(self.expect("LOGICAL_OPERATOR", "tidak")))
             node.add_child(self._parse_factor())
+        
+        else:
+             self._error_unexpected("factor")
 
-        self._require_match(node, "factor")
         return node
 
     def _parse_relational_operator(self) -> TerminalNode:
