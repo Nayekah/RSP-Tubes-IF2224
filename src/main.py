@@ -62,7 +62,6 @@ def main():
             print("Error: Module src.semantic_analyzer not found.")
             sys.exit(1)
             
-        print("\nSemantic Analysis")
         analyzer = SemanticAnalyzer()
         try:
             decorated_tree, symbol_table = analyzer.analyze(ast_tree)
