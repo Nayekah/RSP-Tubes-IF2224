@@ -1,0 +1,72 @@
+
+Semantic Analysis
+
+Symbol Table (Tab)
+Index ID              Type  Obj   Link  Level
+-------------------------------------------------------
+29    x               1     1     0     0    
+30    cekLokal        0     3     29    0    
+31    x               3     1     0     1    
+
+AST
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TesScope)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <var-declaration>
+    │   │   │   ├── KEYWORD(variabel)
+    │   │   │   ├── <identifier-list>
+    │   │   │   │   └── IDENTIFIER(x)
+    │   │   │   ├── COLON(:)
+    │   │   │   ├── <type>
+    │   │   │   │   └── KEYWORD(integer)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <procedure-declaration>
+    │   │       ├── KEYWORD(prosedur)
+    │   │       ├── IDENTIFIER(cekLokal)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <block>
+    │   │       │   ├── <declaration-part>
+    │   │       │   │   └── <var-declaration>
+    │   │       │   │       ├── KEYWORD(variabel)
+    │   │       │   │       ├── <identifier-list>
+    │   │       │   │       │   └── IDENTIFIER(x)
+    │   │       │   │       ├── COLON(:)
+    │   │       │   │       ├── <type>
+    │   │       │   │       │   └── KEYWORD(boolean)
+    │   │       │   │       └── SEMICOLON(;)
+    │   │       │   └── <compound-statement>
+    │   │       │       ├── KEYWORD(mulai)
+    │   │       │       ├── <statement-list>
+    │   │       │       │   └── <assignment-statement> [Type: boolean] [TabIdx: 31]
+    │   │       │       │       ├── IDENTIFIER(x)
+    │   │       │       │       ├── ASSIGN_OPERATOR(:=)
+    │   │       │       │       └── <expression> [Type: boolean]
+    │   │       │       │           └── <simple-expression> [Type: boolean]
+    │   │       │       │               └── <term> [Type: boolean]
+    │   │       │       │                   └── <factor> [Type: boolean]
+    │   │       │       │                       └── KEYWORD(true) [Type: boolean]
+    │   │       │       └── KEYWORD(selesai)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 29]
+    │       │   │   ├── IDENTIFIER(x)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(10) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   └── <procedure-function-call> [Type: integer] [TabIdx: 30]
+    │       │       ├── IDENTIFIER(cekLokal)
+    │       │       ├── LPARENTHESIS(()
+    │       │       └── RPARENTHESIS())
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

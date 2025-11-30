@@ -1,0 +1,102 @@
+
+Semantic Analysis
+
+Symbol Table (Tab)
+Index ID              Type  Obj   Link  Level
+-------------------------------------------------------
+29    a               1     1     0     0    
+30    b               1     1     29    0    
+31    hasil           3     1     30    0    
+
+AST
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TesTipe)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   ├── IDENTIFIER(a)
+    │   │       │   ├── COMMA(,)
+    │   │       │   └── IDENTIFIER(b)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(hasil)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(boolean)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 29]
+    │       │   │   ├── IDENTIFIER(a)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(5) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 30]
+    │       │   │   ├── IDENTIFIER(b)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(10) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement> [Type: boolean] [TabIdx: 31]
+    │       │   │   ├── IDENTIFIER(hasil)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: boolean]
+    │       │   │       ├── <simple-expression> [Type: integer]
+    │       │   │       │   └── <term> [Type: integer]
+    │       │   │       │       └── <factor>
+    │       │   │       │           ├── LPARENTHESIS(()
+    │       │   │       │           ├── <expression> [Type: integer]
+    │       │   │       │           │   └── <simple-expression> [Type: integer]
+    │       │   │       │           │       ├── <term> [Type: integer]
+    │       │   │       │           │       │   └── <factor> [Type: integer] [TabIdx: 29]
+    │       │   │       │           │       │       └── IDENTIFIER(a)
+    │       │   │       │           │       ├── ARITHMETIC_OPERATOR(+)
+    │       │   │       │           │       └── <term> [Type: integer]
+    │       │   │       │           │           └── <factor> [Type: integer] [TabIdx: 30]
+    │       │   │       │           │               └── IDENTIFIER(b)
+    │       │   │       │           └── RPARENTHESIS())
+    │       │   │       ├── RELATIONAL_OPERATOR(>)
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(10) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   └── <if-statement>
+    │       │       ├── KEYWORD(jika)
+    │       │       ├── <expression> [Type: boolean]
+    │       │       │   └── <simple-expression> [Type: boolean]
+    │       │       │       └── <term> [Type: boolean]
+    │       │       │           └── <factor> [Type: boolean] [TabIdx: 31]
+    │       │       │               └── IDENTIFIER(hasil)
+    │       │       ├── KEYWORD(maka)
+    │       │       └── <assignment-statement> [Type: integer] [TabIdx: 29]
+    │       │           ├── IDENTIFIER(a)
+    │       │           ├── ASSIGN_OPERATOR(:=)
+    │       │           └── <expression> [Type: integer]
+    │       │               └── <simple-expression> [Type: integer]
+    │       │                   ├── <term> [Type: integer]
+    │       │                   │   └── <factor> [Type: integer] [TabIdx: 29]
+    │       │                   │       └── IDENTIFIER(a)
+    │       │                   ├── ARITHMETIC_OPERATOR(+)
+    │       │                   └── <term> [Type: integer]
+    │       │                       └── <factor> [Type: integer]
+    │       │                           └── INTEGER(1) [Type: integer]
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

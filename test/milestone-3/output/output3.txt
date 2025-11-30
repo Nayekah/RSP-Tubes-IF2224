@@ -1,0 +1,114 @@
+
+Semantic Analysis
+
+Symbol Table (Tab)
+Index ID              Type  Obj   Link  Level
+-------------------------------------------------------
+29    Vektor          7     2     0     0    
+30    v               7     1     29    0    
+31    idx             1     1     30    0    
+
+AST
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TesArray)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <type-declaration>
+    │   │   │   ├── KEYWORD(tipe)
+    │   │   │   ├── IDENTIFIER(Vektor)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <array-type>
+    │   │   │   │       ├── KEYWORD(larik)
+    │   │   │   │       ├── LBRACKET([)
+    │   │   │   │       ├── <range>
+    │   │   │   │       │   ├── <expression>
+    │   │   │   │       │   │   └── <simple-expression>
+    │   │   │   │       │   │       └── <term>
+    │   │   │   │       │   │           └── <factor>
+    │   │   │   │       │   │               └── INTEGER(1)
+    │   │   │   │       │   ├── RANGE_OPERATOR(..)
+    │   │   │   │       │   └── <expression>
+    │   │   │   │       │       └── <simple-expression>
+    │   │   │   │       │           └── <term>
+    │   │   │   │       │               └── <factor>
+    │   │   │   │       │                   └── INTEGER(5)
+    │   │   │   │       ├── RBRACKET(])
+    │   │   │   │       ├── KEYWORD(dari)
+    │   │   │   │       └── <type>
+    │   │   │   │           └── KEYWORD(integer)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(v)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── IDENTIFIER(Vektor)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(idx)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 31]
+    │       │   │   ├── IDENTIFIER(idx)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(3) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 30]
+    │       │   │   ├── IDENTIFIER(v)
+    │       │   │   ├── LBRACKET([)
+    │       │   │   ├── <expression> [Type: integer]
+    │       │   │   │   └── <simple-expression> [Type: integer]
+    │       │   │   │       └── <term> [Type: integer]
+    │       │   │   │           └── <factor> [Type: integer] [TabIdx: 31]
+    │       │   │   │               └── IDENTIFIER(idx)
+    │       │   │   ├── RBRACKET(])
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(100) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   └── <assignment-statement> [Type: integer] [TabIdx: 30]
+    │       │       ├── IDENTIFIER(v)
+    │       │       ├── LBRACKET([)
+    │       │       ├── <expression> [Type: integer]
+    │       │       │   └── <simple-expression> [Type: integer]
+    │       │       │       └── <term> [Type: integer]
+    │       │       │           └── <factor> [Type: integer]
+    │       │       │               └── INTEGER(1) [Type: integer]
+    │       │       ├── RBRACKET(])
+    │       │       ├── ASSIGN_OPERATOR(:=)
+    │       │       └── <expression> [Type: integer]
+    │       │           └── <simple-expression> [Type: integer]
+    │       │               ├── <term> [Type: integer]
+    │       │               │   └── <factor> [Type: integer] [TabIdx: 30]
+    │       │               │       ├── IDENTIFIER(v)
+    │       │               │       ├── LBRACKET([)
+    │       │               │       ├── <expression> [Type: integer]
+    │       │               │       │   └── <simple-expression> [Type: integer]
+    │       │               │       │       └── <term> [Type: integer]
+    │       │               │       │           └── <factor> [Type: integer] [TabIdx: 31]
+    │       │               │       │               └── IDENTIFIER(idx)
+    │       │               │       └── RBRACKET(])
+    │       │               ├── ARITHMETIC_OPERATOR(+)
+    │       │               └── <term> [Type: integer]
+    │       │                   └── <factor> [Type: integer]
+    │       │                       └── INTEGER(50) [Type: integer]
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+
