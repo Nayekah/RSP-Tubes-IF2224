@@ -1,0 +1,11 @@
+program ErrField;
+tipe
+    Titik = rekaman
+        x, y: integer
+    selesai;
+variabel
+    p: Titik;
+mulai
+    p.x := 10;
+    p.z := 5
+selesai.

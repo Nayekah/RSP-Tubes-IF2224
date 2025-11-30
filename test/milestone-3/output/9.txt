@@ -1,0 +1,3 @@
+
+Semantic Analysis
+Semantic Error: Semantic Error: Type mismatch assignment: Cannot assign 'integer' to 'string'

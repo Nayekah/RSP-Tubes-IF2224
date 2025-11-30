@@ -1,0 +1,3 @@
+
+Semantic Analysis
+Semantic Error: Semantic Error: Undeclared identifier 'b' (Line 6)

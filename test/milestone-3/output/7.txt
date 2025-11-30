@@ -1,0 +1,3 @@
+
+Semantic Analysis
+Semantic Error: Semantic Error: Record has no field 'z' (Line 10)

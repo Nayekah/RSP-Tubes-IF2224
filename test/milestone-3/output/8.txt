@@ -1,0 +1,3 @@
+
+Semantic Analysis
+Semantic Error: Semantic Error: Variable is not an array, cannot index (Line 5)
