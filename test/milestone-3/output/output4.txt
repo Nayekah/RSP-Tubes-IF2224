@@ -1,0 +1,74 @@
+
+Semantic Analysis
+
+Symbol Table (Tab)
+Index ID              Type  Obj   Link  Level
+-------------------------------------------------------
+29    nim             1     1     0     1    
+30    aktif           3     1     29    1    
+31    Mhs             6     2     0     0    
+32    m               6     1     31    0    
+
+AST
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TesRecord)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <type-declaration>
+    │   │   │   ├── KEYWORD(tipe)
+    │   │   │   ├── IDENTIFIER(Mhs)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <record-type>
+    │   │   │   │       ├── KEYWORD(rekaman)
+    │   │   │   │       ├── <identifier-list>
+    │   │   │   │       │   └── IDENTIFIER(nim)
+    │   │   │   │       ├── COLON(:)
+    │   │   │   │       ├── <type>
+    │   │   │   │       │   └── KEYWORD(integer)
+    │   │   │   │       ├── SEMICOLON(;)
+    │   │   │   │       ├── <identifier-list>
+    │   │   │   │       │   └── IDENTIFIER(aktif)
+    │   │   │   │       ├── COLON(:)
+    │   │   │   │       ├── <type>
+    │   │   │   │       │   └── KEYWORD(boolean)
+    │   │   │   │       └── KEYWORD(selesai)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(m)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── IDENTIFIER(Mhs)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 29]
+    │       │   │   ├── IDENTIFIER(m)
+    │       │   │   ├── DOT(.)
+    │       │   │   ├── IDENTIFIER(nim)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(135) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   └── <assignment-statement> [Type: boolean] [TabIdx: 30]
+    │       │       ├── IDENTIFIER(m)
+    │       │       ├── DOT(.)
+    │       │       ├── IDENTIFIER(aktif)
+    │       │       ├── ASSIGN_OPERATOR(:=)
+    │       │       └── <expression> [Type: boolean]
+    │       │           └── <simple-expression> [Type: boolean]
+    │       │               └── <term> [Type: boolean]
+    │       │                   └── <factor> [Type: boolean]
+    │       │                       └── KEYWORD(true) [Type: boolean]
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

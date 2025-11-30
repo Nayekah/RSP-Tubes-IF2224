@@ -1,0 +1,92 @@
+
+Semantic Analysis
+
+Symbol Table (Tab)
+Index ID              Type  Obj   Link  Level
+-------------------------------------------------------
+29    res             1     1     0     0    
+30    hitung          0     4     29    0    
+31    x               1     1     0     1    
+32    y               1     1     31    1    
+
+AST
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TesFungsi)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <var-declaration>
+    │   │   │   ├── KEYWORD(variabel)
+    │   │   │   ├── <identifier-list>
+    │   │   │   │   └── IDENTIFIER(res)
+    │   │   │   ├── COLON(:)
+    │   │   │   ├── <type>
+    │   │   │   │   └── KEYWORD(integer)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <function-declaration>
+    │   │       ├── KEYWORD(fungsi)
+    │   │       ├── IDENTIFIER(hitung)
+    │   │       ├── <formal-parameter-list>
+    │   │       │   ├── LPARENTHESIS(()
+    │   │       │   ├── <parameter-group>
+    │   │       │   │   ├── <identifier-list>
+    │   │       │   │   │   ├── IDENTIFIER(x)
+    │   │       │   │   │   ├── COMMA(,)
+    │   │       │   │   │   └── IDENTIFIER(y)
+    │   │       │   │   ├── COLON(:)
+    │   │       │   │   └── <type>
+    │   │       │   │       └── KEYWORD(integer)
+    │   │       │   └── RPARENTHESIS())
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <block>
+    │   │       │   ├── <declaration-part>
+    │   │       │   └── <compound-statement>
+    │   │       │       ├── KEYWORD(mulai)
+    │   │       │       ├── <statement-list>
+    │   │       │       │   └── <assignment-statement> [Type: unknown] [TabIdx: 30]
+    │   │       │       │       ├── IDENTIFIER(hitung)
+    │   │       │       │       ├── ASSIGN_OPERATOR(:=)
+    │   │       │       │       └── <expression> [Type: integer]
+    │   │       │       │           └── <simple-expression> [Type: integer]
+    │   │       │       │               └── <term> [Type: integer]
+    │   │       │       │                   ├── <factor> [Type: integer] [TabIdx: 31]
+    │   │       │       │                   │   └── IDENTIFIER(x)
+    │   │       │       │                   ├── ARITHMETIC_OPERATOR(*)
+    │   │       │       │                   └── <factor> [Type: integer] [TabIdx: 32]
+    │   │       │       │                       └── IDENTIFIER(y)
+    │   │       │       └── KEYWORD(selesai)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   └── <assignment-statement> [Type: integer] [TabIdx: 29]
+    │       │       ├── IDENTIFIER(res)
+    │       │       ├── ASSIGN_OPERATOR(:=)
+    │       │       └── <expression> [Type: integer]
+    │       │           └── <simple-expression> [Type: integer]
+    │       │               └── <term> [Type: integer]
+    │       │                   └── <factor> [Type: integer]
+    │       │                       └── <procedure-function-call> [Type: integer] [TabIdx: 30]
+    │       │                           ├── IDENTIFIER(hitung)
+    │       │                           ├── LPARENTHESIS(()
+    │       │                           ├── <parameter-list>
+    │       │                           │   ├── <expression>
+    │       │                           │   │   └── <simple-expression>
+    │       │                           │   │       └── <term>
+    │       │                           │   │           └── <factor>
+    │       │                           │   │               └── INTEGER(5)
+    │       │                           │   ├── COMMA(,)
+    │       │                           │   └── <expression>
+    │       │                           │       └── <simple-expression>
+    │       │                           │           └── <term>
+    │       │                           │               └── <factor>
+    │       │                           │                   └── INTEGER(5)
+    │       │                           └── RPARENTHESIS())
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+

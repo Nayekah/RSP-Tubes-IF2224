@@ -1,0 +1,197 @@
+
+Semantic Analysis
+
+Symbol Table (Tab)
+Index ID              Type  Obj   Link  Level
+-------------------------------------------------------
+29    MAX             1     0     0     0    
+30    NilaiArray      7     2     29    0    
+31    id              1     1     0     1    
+32    listNilai       7     1     31    1    
+33    DataSiswa       6     2     30    0    
+34    siswa           6     1     33    0    
+35    i               1     1     34    0    
+36    total           2     1     35    0    
+
+AST
+└── <program>
+    ├── <program-header>
+    │   ├── KEYWORD(program)
+    │   ├── IDENTIFIER(TesKomplit)
+    │   └── SEMICOLON(;)
+    ├── <block>
+    │   ├── <declaration-part>
+    │   │   ├── <const-declaration>
+    │   │   │   ├── KEYWORD(konstanta)
+    │   │   │   ├── IDENTIFIER(MAX)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── INTEGER(10)
+    │   │   │   └── SEMICOLON(;)
+    │   │   ├── <type-declaration>
+    │   │   │   ├── KEYWORD(tipe)
+    │   │   │   ├── IDENTIFIER(NilaiArray)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <array-type>
+    │   │   │   │       ├── KEYWORD(larik)
+    │   │   │   │       ├── LBRACKET([)
+    │   │   │   │       ├── <range>
+    │   │   │   │       │   ├── <expression>
+    │   │   │   │       │   │   └── <simple-expression>
+    │   │   │   │       │   │       └── <term>
+    │   │   │   │       │   │           └── <factor>
+    │   │   │   │       │   │               └── INTEGER(1)
+    │   │   │   │       │   ├── RANGE_OPERATOR(..)
+    │   │   │   │       │   └── <expression>
+    │   │   │   │       │       └── <simple-expression>
+    │   │   │   │       │           └── <term>
+    │   │   │   │       │               └── <factor>
+    │   │   │   │       │                   └── IDENTIFIER(MAX)
+    │   │   │   │       ├── RBRACKET(])
+    │   │   │   │       ├── KEYWORD(dari)
+    │   │   │   │       └── <type>
+    │   │   │   │           └── KEYWORD(real)
+    │   │   │   ├── SEMICOLON(;)
+    │   │   │   ├── IDENTIFIER(DataSiswa)
+    │   │   │   ├── RELATIONAL_OPERATOR(=)
+    │   │   │   ├── <type-definition>
+    │   │   │   │   └── <record-type>
+    │   │   │   │       ├── KEYWORD(rekaman)
+    │   │   │   │       ├── <identifier-list>
+    │   │   │   │       │   └── IDENTIFIER(id)
+    │   │   │   │       ├── COLON(:)
+    │   │   │   │       ├── <type>
+    │   │   │   │       │   └── KEYWORD(integer)
+    │   │   │   │       ├── SEMICOLON(;)
+    │   │   │   │       ├── <identifier-list>
+    │   │   │   │       │   └── IDENTIFIER(listNilai)
+    │   │   │   │       ├── COLON(:)
+    │   │   │   │       ├── <type>
+    │   │   │   │       │   └── IDENTIFIER(NilaiArray)
+    │   │   │   │       └── KEYWORD(selesai)
+    │   │   │   └── SEMICOLON(;)
+    │   │   └── <var-declaration>
+    │   │       ├── KEYWORD(variabel)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(siswa)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── IDENTIFIER(DataSiswa)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(i)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(integer)
+    │   │       ├── SEMICOLON(;)
+    │   │       ├── <identifier-list>
+    │   │       │   └── IDENTIFIER(total)
+    │   │       ├── COLON(:)
+    │   │       ├── <type>
+    │   │       │   └── KEYWORD(real)
+    │   │       └── SEMICOLON(;)
+    │   └── <compound-statement>
+    │       ├── KEYWORD(mulai)
+    │       ├── <statement-list>
+    │       │   ├── <assignment-statement> [Type: integer] [TabIdx: 31]
+    │       │   │   ├── IDENTIFIER(siswa)
+    │       │   │   ├── DOT(.)
+    │       │   │   ├── IDENTIFIER(id)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: integer]
+    │       │   │       └── <simple-expression> [Type: integer]
+    │       │   │           └── <term> [Type: integer]
+    │       │   │               └── <factor> [Type: integer]
+    │       │   │                   └── INTEGER(1) [Type: integer]
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <assignment-statement> [Type: real] [TabIdx: 36]
+    │       │   │   ├── IDENTIFIER(total)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   └── <expression> [Type: real]
+    │       │   │       └── <simple-expression> [Type: real]
+    │       │   │           └── <term> [Type: real]
+    │       │   │               └── <factor> [Type: real]
+    │       │   │                   └── REAL(0.0) [Type: real]
+    │       │   ├── SEMICOLON(;)
+    │       │   ├── <for-statement>
+    │       │   │   ├── KEYWORD(untuk)
+    │       │   │   ├── IDENTIFIER(i)
+    │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │   ├── <expression> [Type: integer]
+    │       │   │   │   └── <simple-expression> [Type: integer]
+    │       │   │   │       └── <term> [Type: integer]
+    │       │   │   │           └── <factor> [Type: integer]
+    │       │   │   │               └── INTEGER(1) [Type: integer]
+    │       │   │   ├── KEYWORD(ke)
+    │       │   │   ├── <expression> [Type: integer]
+    │       │   │   │   └── <simple-expression> [Type: integer]
+    │       │   │   │       └── <term> [Type: integer]
+    │       │   │   │           └── <factor> [Type: integer] [TabIdx: 29]
+    │       │   │   │               └── IDENTIFIER(MAX)
+    │       │   │   ├── KEYWORD(lakukan)
+    │       │   │   └── <compound-statement>
+    │       │   │       ├── KEYWORD(mulai)
+    │       │   │       ├── <statement-list>
+    │       │   │       │   ├── <assignment-statement> [Type: real] [TabIdx: 32]
+    │       │   │       │   │   ├── IDENTIFIER(siswa)
+    │       │   │       │   │   ├── DOT(.)
+    │       │   │       │   │   ├── IDENTIFIER(listNilai)
+    │       │   │       │   │   ├── LBRACKET([)
+    │       │   │       │   │   ├── <expression> [Type: integer]
+    │       │   │       │   │   │   └── <simple-expression> [Type: integer]
+    │       │   │       │   │   │       └── <term> [Type: integer]
+    │       │   │       │   │   │           └── <factor> [Type: integer] [TabIdx: 35]
+    │       │   │       │   │   │               └── IDENTIFIER(i)
+    │       │   │       │   │   ├── RBRACKET(])
+    │       │   │       │   │   ├── ASSIGN_OPERATOR(:=)
+    │       │   │       │   │   └── <expression> [Type: real]
+    │       │   │       │   │       └── <simple-expression> [Type: real]
+    │       │   │       │   │           └── <term> [Type: real]
+    │       │   │       │   │               ├── <factor> [Type: integer] [TabIdx: 35]
+    │       │   │       │   │               │   └── IDENTIFIER(i)
+    │       │   │       │   │               ├── ARITHMETIC_OPERATOR(*)
+    │       │   │       │   │               └── <factor> [Type: real]
+    │       │   │       │   │                   └── REAL(1.5) [Type: real]
+    │       │   │       │   ├── SEMICOLON(;)
+    │       │   │       │   └── <assignment-statement> [Type: real] [TabIdx: 36]
+    │       │   │       │       ├── IDENTIFIER(total)
+    │       │   │       │       ├── ASSIGN_OPERATOR(:=)
+    │       │   │       │       └── <expression> [Type: real]
+    │       │   │       │           └── <simple-expression> [Type: real]
+    │       │   │       │               ├── <term> [Type: real]
+    │       │   │       │               │   └── <factor> [Type: real] [TabIdx: 36]
+    │       │   │       │               │       └── IDENTIFIER(total)
+    │       │   │       │               ├── ARITHMETIC_OPERATOR(+)
+    │       │   │       │               └── <term> [Type: real]
+    │       │   │       │                   └── <factor> [Type: real] [TabIdx: 32]
+    │       │   │       │                       ├── IDENTIFIER(siswa)
+    │       │   │       │                       ├── DOT(.)
+    │       │   │       │                       ├── IDENTIFIER(listNilai)
+    │       │   │       │                       ├── LBRACKET([)
+    │       │   │       │                       ├── <expression> [Type: integer]
+    │       │   │       │                       │   └── <simple-expression> [Type: integer]
+    │       │   │       │                       │       └── <term> [Type: integer]
+    │       │   │       │                       │           └── <factor> [Type: integer] [TabIdx: 35]
+    │       │   │       │                       │               └── IDENTIFIER(i)
+    │       │   │       │                       └── RBRACKET(])
+    │       │   │       └── KEYWORD(selesai)
+    │       │   ├── SEMICOLON(;)
+    │       │   └── <procedure-function-call> [Type: void]
+    │       │       ├── IDENTIFIER(writeln)
+    │       │       ├── LPARENTHESIS(()
+    │       │       ├── <parameter-list>
+    │       │       │   ├── <expression>
+    │       │       │   │   └── <simple-expression>
+    │       │       │   │       └── <term>
+    │       │       │   │           └── <factor>
+    │       │       │   │               └── STRING_LITERAL('Total: ')
+    │       │       │   ├── COMMA(,)
+    │       │       │   └── <expression>
+    │       │       │       └── <simple-expression>
+    │       │       │           └── <term>
+    │       │       │               └── <factor>
+    │       │       │                   └── IDENTIFIER(total)
+    │       │       └── RPARENTHESIS())
+    │       └── KEYWORD(selesai)
+    └── DOT(.)
+
